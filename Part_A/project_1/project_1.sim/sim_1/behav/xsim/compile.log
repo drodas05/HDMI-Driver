@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module vram_n1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module vram_n1
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'vram_n1' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:1]
+INFO: [VRFC 10-311] analyzing module VRAM_tb

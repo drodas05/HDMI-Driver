@@ -1,0 +1,43 @@
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -wto f86f3e94c00d4cfba71453fe04a8978b --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot VRAM_tb_behav xil_defaultlib.VRAM_tb xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'DI' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:170]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'EN' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:171]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCE' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:172]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RST' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:173]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'WE' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:174]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DOADO' [/wrk/2018.3/continuous/2018_12_06_2405991/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:1494]
+WARNING: [VRFC 10-3091] actual bit length 4 differs from formal bit length 2 for port 'DOPADOP' [/wrk/2018.3/continuous/2018_12_06_2405991/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:1496]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DIADI' [/wrk/2018.3/continuous/2018_12_06_2405991/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:1502]
+WARNING: [VRFC 10-3091] actual bit length 4 differs from formal bit length 2 for port 'DIPADIP' [/wrk/2018.3/continuous/2018_12_06_2405991/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:1504]
+WARNING: [VRFC 10-3091] actual bit length 4 differs from formal bit length 2 for port 'WEA' [/wrk/2018.3/continuous/2018_12_06_2405991/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:1514]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'DI' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:341]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'EN' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:342]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCE' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:343]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RST' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:344]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'WE' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:345]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'DI' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:512]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'EN' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:513]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCE' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:514]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RST' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:515]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'WE' [C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v:516]
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v" Line 1. Module vram_n1 doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module unisims_ver.RB18_INTERNAL_VLOG(RDADDR_COLLIS...
+Compiling module unisims_ver.RAMB18E1(INIT_00=256'b1111111111...
+Compiling module unimacro_ver.BRAM_SINGLE_MACRO(DEVICE="7SERIE...
+Compiling module unisims_ver.RB18_INTERNAL_VLOG(RDADDR_COLLIS...
+Compiling module unisims_ver.RAMB18E1(INIT_00=256'b1111111111...
+Compiling module unimacro_ver.BRAM_SINGLE_MACRO(DEVICE="7SERIE...
+Compiling module unisims_ver.RB18_INTERNAL_VLOG(RDADDR_COLLIS...
+Compiling module unisims_ver.RAMB18E1(INIT_00=256'b1111111111...
+Compiling module unimacro_ver.BRAM_SINGLE_MACRO(DEVICE="7SERIE...
+Compiling module xil_defaultlib.vram_n1
+Compiling module xil_defaultlib.VRAM_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot VRAM_tb_behav

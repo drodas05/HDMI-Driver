@@ -1,0 +1,9 @@
+0.6
+2018.3
+Dec  7 2018
+00:33:28
+C:/Users/dimit/Documents/DSL/Lab3/Part_B/B_tb.v,1765714847,verilog,,,C:/Users/dimit/Documents/DSL/Lab3/Part_B/TCD.v,tb_vga_controller,,,,,,,,
+C:/Users/dimit/Documents/DSL/Lab3/Part_B/TCD.v,1765714711,verilog,,C:/Users/dimit/Documents/DSL/Lab3/Part_B/B_tb.v,C:/Users/dimit/Documents/DSL/Lab3/Part_B/mmcm.v;C:/Users/dimit/Documents/DSL/Lab3/Part_B/vram.v,timing_and_color_driver,,,,,,,,
+C:/Users/dimit/Documents/DSL/Lab3/Part_B/mmcm.v,1765378400,verilog,,,,mmcm,,,,,,,,
+C:/Users/dimit/Documents/DSL/Lab3/Part_B/project_B/project_B.sim/sim_1/behav/xsim/glbl.v,1544155481,verilog,,,,glbl,,,,,,,,
+C:/Users/dimit/Documents/DSL/Lab3/Part_B/vram.v,1765375799,verilog,,,,vram,,,,,,,,
