@@ -3,6 +3,7 @@
 
 // include the test vector initialization module //
 `include "tmds_vectors.v"
+`include "tmds_encode.v"
 
 module tmds_encoder_tb;
 
@@ -28,7 +29,7 @@ module tmds_encoder_tb;
     .data_in(data_in),
     .control_in(control_in),
     .ve_in(ve_in),
-    .tmds_out(tmds_out)
+    .q_out(tmds_out)
   );
 
   // instantiate vector module //
