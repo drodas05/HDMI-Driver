@@ -3,8 +3,8 @@
 Dec  7 2018
 00:33:28
 C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/project_C/project_C.sim/sim_1/behav/xsim/glbl.v,1544155481,verilog,,,,glbl,,,,,,,,
-,,,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoder.v,tb_specific_case,,,,,,,,
-C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tm_choice.v,1766064327,verilog,,,,tm_choice,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/test_tb.v,1766094203,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoder.v,tb_specific_case,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tm_choice.v,1766093377,verilog,,,,tm_choice,,,,,,,,
 C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoder.v,1766064248,verilog,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/test_tb.v,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tm_choice.v,tmds_encoder,,,,,,,,
 C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoding_tb.v,1766058770,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_vectors.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoder.v,tmds_encoder_tb,,,,,,,,
 C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_vectors.v,1766043345,verilog,,,,tmds_vectors,,,,,,,,

@@ -8,7 +8,7 @@ output reg [8:0] q_m
 
     always@(data_in, count) begin
         q_m[0] = data_in[0];
-        if(count > 4 || (count == 4) && !data_in[0]) begin
+        if(count > 4 || ((count == 4) && !data_in[0])) begin
             for(integer i=1; i < 8; i=i+1)
                 q_m[i] = ~(data_in[i] ^ q_m[i-1]);
             q_m[8] = 0;

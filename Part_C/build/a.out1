@@ -1,0 +1,45 @@
+**** module/scope: tmds_encoder
+     Flip-Flops   : 15
+     Logic Gates  : 518
+     ADDER[4]: 7 units
+     ADDER[5]: 5 units
+     EQUALITY[32]: 2 units
+     MAGNITUDE[4]: 2 units
+     MAGNITUDE[32]: 2 units
+     MUX[2]: 58 slices
+     LPM[5]: 1 unaccounted
+     LPM[8]: 6 unaccounted
+     LPM[27]: 3 unaccounted
+     LOG[13]: 2 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: tmds_encoder.tm_choice_inst
+     Flip-Flops   : 0
+     Logic Gates  : 226
+     ADDER[4]: 7 units
+     EQUALITY[32]: 1 units
+     MAGNITUDE[32]: 1 units
+     MUX[2]: 9 slices
+     LOG[13]: 2 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: tmds_encoder.tm_choice_inst.$ivl_for_loop0
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LPM[8]: 7 unaccounted
+**** module/scope: tmds_encoder.tm_choice_inst.$ivl_for_loop1
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LPM[8]: 7 unaccounted
+**** TOTALS
+     Flip-Flops   : 15
+     Logic Gates  : 744
+     ADDER[4]: 14 units
+     ADDER[5]: 5 units
+     EQUALITY[32]: 3 units
+     MAGNITUDE[4]: 2 units
+     MAGNITUDE[32]: 3 units
+     MUX[2]: 67 slices
+     LPM[5]: 1 unaccounted
+     LPM[8]: 20 unaccounted
+     LPM[27]: 3 unaccounted
+     LOG[13]: 4 unaccounted
+     LOG[14]: 2 unaccounted
