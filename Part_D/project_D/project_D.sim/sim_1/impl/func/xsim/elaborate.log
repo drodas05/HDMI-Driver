@@ -1,0 +1,80 @@
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: D:/xillinx/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -wto 10cb428cc6614ae29c395c8e1d2e74c1 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L secureip --snapshot tb_func_impl xil_defaultlib.tb xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'ENARDEN' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:128]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCEAREGCE' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:129]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTRAMARSTRAM' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:130]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTREGARSTREG' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:131]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'WEA' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:132]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DIADI' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:134]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'DIPADIP' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:135]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 14 for port 'ADDRBWRADDR' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:138]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'CLKBWRCLK' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:139]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'ENBWREN' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:140]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCEB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:141]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTRAMB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:142]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTREGB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:143]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 4 for port 'WEBWE' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:144]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DIBDI' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:146]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'DIPBDIP' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:147]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'ENARDEN' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:264]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCEAREGCE' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:265]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTRAMARSTRAM' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:266]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTREGARSTREG' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:267]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'WEA' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:268]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DIADI' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:270]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'DIPADIP' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:271]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 14 for port 'ADDRBWRADDR' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:274]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'CLKBWRCLK' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:275]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'ENBWREN' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:276]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCEB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:277]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTRAMB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:278]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTREGB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:279]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 4 for port 'WEBWE' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:280]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DIBDI' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:282]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'DIPBDIP' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:283]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'ENARDEN' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:400]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCEAREGCE' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:401]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTRAMARSTRAM' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:402]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTREGARSTREG' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:403]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'WEA' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:404]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DIADI' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:406]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'DIPADIP' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:407]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 14 for port 'ADDRBWRADDR' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:410]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'CLKBWRCLK' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:411]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'ENBWREN' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:412]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'REGCEB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:413]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTRAMB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:414]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'RSTREGB' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:415]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 4 for port 'WEBWE' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:416]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 16 for port 'DIBDI' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:418]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 2 for port 'DIPBDIP' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:419]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=35.25...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=35.2...
+Compiling module xil_defaultlib.mmcm
+Compiling module unisims_ver.RB18_INTERNAL_VLOG(READ_WIDTH_A=...
+Compiling module unisims_ver.RAMB18E1(INIT_00=256'b1111111111...
+Compiling module unisims_ver.RB18_INTERNAL_VLOG(READ_WIDTH_A=...
+Compiling module unisims_ver.RAMB18E1(INIT_00=256'b1111111111...
+Compiling module unisims_ver.RB18_INTERNAL_VLOG(READ_WIDTH_A=...
+Compiling module unisims_ver.RAMB18E1(INIT_00=256'b1111111111...
+Compiling module xil_defaultlib.vram
+Compiling module xil_defaultlib.timing_and_color_driver_default
+Compiling module xil_defaultlib.tm_choice
+Compiling module xil_defaultlib.tmds_encoder
+Compiling secureip modules ...
+Compiling module unisims_ver.OSERDESE2(DATA_RATE_TQ="SDR",DAT...
+Compiling secureip modules ...
+Compiling module unisims_ver.OSERDESE2(DATA_RATE_TQ="SDR",DAT...
+Compiling module xil_defaultlib.tmds_serializer
+Compiling module unisims_ver.OBUFDS
+Compiling module xil_defaultlib.hdmi_controller
+Compiling module xil_defaultlib.tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_func_impl

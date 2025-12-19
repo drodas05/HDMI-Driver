@@ -1,0 +1,13 @@
+0.6
+2018.3
+Dec  7 2018
+00:33:28
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/D_tb.v,1766150014,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/hdmi_controller.v,tb,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/TCD.v,1766153636,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v,timing_and_color_driver,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/hdmi_controller.v,1766153669,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_encoder.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_serializer.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/TCD.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v,hdmi_controller,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v,1766156289,verilog,,,,mmcm,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/project_D/project_D.sim/sim_1/impl/func/xsim/tb_func_impl.v,1766156512,verilog,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/D_tb.v,,glbl;tmds_encoder_2;tmds_encoder_3;tmds_serializer_0;tmds_serializer_1,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tm_choice.v,1766093377,verilog,,,,tm_choice,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_encoder.v,1766095061,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tm_choice.v,tmds_encoder,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_serializer.v,1766043345,verilog,,,,tmds_serializer,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v,1766043345,verilog,,,,vram,,,,,,,,

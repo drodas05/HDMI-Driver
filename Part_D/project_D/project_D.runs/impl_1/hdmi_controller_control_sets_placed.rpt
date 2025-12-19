@@ -1,0 +1,72 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Fri Dec 19 17:01:00 2025
+| Host         : Dimitris running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file hdmi_controller_control_sets_placed.rpt
+| Design       : hdmi_controller
+| Device       : xc7s50
+--------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Number of unique control sets                            |     5 |
+| Unused register locations in slices containing registers |    21 |
++----------------------------------------------------------+-------+
+
+
+2. Histogram
+------------
+
++--------+--------------+
+| Fanout | Control Sets |
++--------+--------------+
+|      2 |            1 |
+|     10 |            1 |
+|     14 |            1 |
+|    16+ |            2 |
++--------+--------------+
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               2 |            2 |
+| No           | No                    | Yes                    |              40 |           13 |
+| No           | Yes                   | No                     |               0 |            0 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |              41 |           12 |
+| Yes          | Yes                   | No                     |               0 |            0 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------+---------------------------+------------------+------------------+----------------+
+| Clock Signal |       Enable Signal       | Set/Reset Signal | Slice Load Count | Bel Load Count |
++--------------+---------------------------+------------------+------------------+----------------+
+|  clk25_BUFG  |                           |                  |                2 |              2 |
+|  clk25_BUFG  | tcd/vcounter[9]_i_1_n_0   | rst_IBUF         |                3 |             10 |
+|  clk25_BUFG  | tcd/address_m[13]_i_1_n_0 | rst_IBUF         |                5 |             14 |
+|  clk25_BUFG  | tcd/v_scale[2]_i_1_n_0    | rst_IBUF         |                4 |             17 |
+|  clk25_BUFG  |                           | rst_IBUF         |               13 |             40 |
++--------------+---------------------------+------------------+------------------+----------------+
+
+

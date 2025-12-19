@@ -1,0 +1,18 @@
+**** module/scope: tm_choice
+     Flip-Flops   : 0
+     Logic Gates  : 226
+     ADDER[4]: 7 units
+     EQUALITY[32]: 1 units
+     MAGNITUDE[32]: 1 units
+     MUX[2]: 9 slices
+     LOG[13]: 2 unaccounted
+     LOG[14]: 1 unaccounted
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 226
+     ADDER[4]: 7 units
+     EQUALITY[32]: 1 units
+     MAGNITUDE[32]: 1 units
+     MUX[2]: 9 slices
+     LOG[13]: 2 unaccounted
+     LOG[14]: 1 unaccounted

@@ -66,7 +66,6 @@ module timing_and_color_driver(
     always@(posedge clk, posedge rst)begin
         if(rst)begin
             state <= 0;
-            next_state <= 0;
         end
         else 
             state <= next_state;
@@ -92,7 +91,7 @@ module timing_and_color_driver(
         end
 
         HS: begin
-            if(hcounter == (H_SYNC-1) && vcounter > V_ACTIVE )
+            if(hcounter == (H_SYNC-1) && vcounter > (V_ACTIVE-1))
                 next_state = V_P;
             else if(hcounter == (H_SYNC-1))
                 next_state = H_P;
@@ -166,6 +165,12 @@ module timing_and_color_driver(
                 hsync = 1'b1;
                 address_s = 1'b0;
             end
+            default: begin
+                activedraw = 1'b0;
+                vsync = 1'b0;
+                hsync = 1'b0;
+                address_s = 1'b0;
+            end
         endcase
     end
 
@@ -216,21 +221,5 @@ module timing_and_color_driver(
             end
         end
     end
-/*
-    //Memory counter
-    always@(posedge clk, posedge rst)begin
-        if(rst) begin
-            mem_count <= 0;
-        end
-        else begin
-            if(mem_count == 4)begin
-                mem_count <= 0;
-                address_m <= address_m + 1;
-            end
-            else
-                mem_count <= mem_count + 1;
-        end
-    end
 
-*/
 endmodule

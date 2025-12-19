@@ -1,0 +1,103 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/hdmi_controller.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tm_choice
+INFO: [VRFC 10-311] analyzing module tmds_encoder
+INFO: [VRFC 10-311] analyzing module tmds_serializer
+INFO: [VRFC 10-311] analyzing module mmcm25
+INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:44]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:45]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:46]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:47]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:48]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:49]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:50]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:51]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:52]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:53]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:54]
+INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:57]
+INFO: [VRFC 10-311] analyzing module vram
+INFO: [VRFC 10-311] analyzing module timing_and_color_driver
+INFO: [VRFC 10-311] analyzing module mmcm25
+INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:44]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:45]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:46]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:47]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:48]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:49]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:50]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:51]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:52]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:53]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:54]
+INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:57]
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'mmcm25' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:1]
+INFO: [VRFC 10-311] analyzing module mmcm125
+INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:44]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:45]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:46]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:47]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:48]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:49]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:50]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:51]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:52]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:53]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:54]
+INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:57]
+INFO: [VRFC 10-311] analyzing module hdmi_controller
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/D_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tm_choice
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'tm_choice' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tm_choice.v:1]
+INFO: [VRFC 10-311] analyzing module tmds_encoder
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'tmds_encoder' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_encoder.v:3]
+INFO: [VRFC 10-311] analyzing module tmds_serializer
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'tmds_serializer' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_serializer.v:3]
+INFO: [VRFC 10-311] analyzing module mmcm25
+INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:44]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:45]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:46]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:47]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:48]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:49]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:50]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:51]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:52]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:53]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:54]
+INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:57]
+INFO: [VRFC 10-311] analyzing module vram
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'vram' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:1]
+INFO: [VRFC 10-311] analyzing module timing_and_color_driver
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'timing_and_color_driver' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/TCD.v:4]
+INFO: [VRFC 10-311] analyzing module mmcm25
+INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:44]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:45]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:46]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:47]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:48]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:49]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:50]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:51]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:52]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:53]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:54]
+INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm25.v:57]
+INFO: [VRFC 10-311] analyzing module mmcm125
+INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:44]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:45]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:46]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:47]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:48]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:49]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:50]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:51]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:52]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:53]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:54]
+INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:57]
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'mmcm125' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm125.v:1]
+INFO: [VRFC 10-311] analyzing module hdmi_controller
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'hdmi_controller' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/hdmi_controller.v:7]
+INFO: [VRFC 10-311] analyzing module tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/project_D/project_D.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

@@ -1,0 +1,39 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/project_D/project_D.sim/sim_1/impl/func/xsim/tb_func_impl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module hdmi_controller
+INFO: [VRFC 10-311] analyzing module mmcm
+INFO: [VRFC 10-311] analyzing module timing_and_color_driver
+INFO: [VRFC 10-311] analyzing module tmds_encoder
+INFO: [VRFC 10-311] analyzing module tmds_encoder_2
+INFO: [VRFC 10-311] analyzing module tmds_encoder_3
+INFO: [VRFC 10-311] analyzing module tmds_serializer
+INFO: [VRFC 10-311] analyzing module tmds_serializer_0
+INFO: [VRFC 10-311] analyzing module tmds_serializer_1
+INFO: [VRFC 10-311] analyzing module vram
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/D_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tm_choice
+INFO: [VRFC 10-311] analyzing module tmds_encoder
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'tmds_encoder' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_encoder.v:3]
+INFO: [VRFC 10-311] analyzing module tmds_serializer
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'tmds_serializer' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/tmds_serializer.v:3]
+INFO: [VRFC 10-311] analyzing module vram
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'vram' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/vram.v:1]
+INFO: [VRFC 10-311] analyzing module timing_and_color_driver
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'timing_and_color_driver' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/TCD.v:3]
+INFO: [VRFC 10-311] analyzing module mmcm
+INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:45]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:46]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:47]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:48]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:49]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:50]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:51]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT3B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:52]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:53]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:54]
+INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:55]
+INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:58]
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'mmcm' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/mmcm.v:1]
+INFO: [VRFC 10-311] analyzing module hdmi_controller
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'hdmi_controller' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/hdmi_controller.v:6]
+INFO: [VRFC 10-311] analyzing module tb

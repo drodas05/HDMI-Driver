@@ -9,13 +9,23 @@ output reg [8:0] q_m
     always@(data_in, count) begin
         q_m[0] = data_in[0];
         if(count > 4 || ((count == 4) && !data_in[0])) begin
-            for(integer i=1; i < 8; i=i+1)
-                q_m[i] = ~(data_in[i] ^ q_m[i-1]);
+            q_m[1] = ~(data_in[1] ^ q_m[0]);
+            q_m[2] = ~(data_in[2] ^ q_m[1]);
+            q_m[3] = ~(data_in[3] ^ q_m[2]);
+            q_m[4] = ~(data_in[4] ^ q_m[3]);
+            q_m[5] = ~(data_in[5] ^ q_m[4]);
+            q_m[6] = ~(data_in[6] ^ q_m[5]);
+            q_m[7] = ~(data_in[7] ^ q_m[6]);
             q_m[8] = 0;
         end
         else begin
-            for(integer i=1; i < 8; i=i+1)
-                q_m[i] = data_in[i] ^ q_m[i-1];
+            q_m[1] = data_in[1] ^ q_m[0];
+            q_m[2] = data_in[2] ^ q_m[1];
+            q_m[3] = data_in[3] ^ q_m[2];
+            q_m[4] = data_in[4] ^ q_m[3];
+            q_m[5] = data_in[5] ^ q_m[4];
+            q_m[6] = data_in[6] ^ q_m[5];
+            q_m[7] = data_in[7] ^ q_m[6];
             q_m[8] = 1;
         end
     end

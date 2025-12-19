@@ -1,0 +1,26 @@
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+--------------------------------------------------
+SCENARIO START:
+Input Data : 86 (expects q_m = 1_0000_0101)
+Forced Tally:   0
+--------------------------------------------------
+RESULTS:
+Output (q_out): 1101111101 (Binary)
+New Tally     :  -4
+--------------------------------------------------
+TEST FAIL: Output is wrong. Expected 11_1111_1010
+TALLY FAIL: Expected 4, got  -4.
+$finish called at time : 36 ns : File "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/test_tb.v" Line 93
+--------------------------------------------------
+SCENARIO START:
+Input Data : 86 (expects q_m = 1_0000_0101)
+Forced Tally:   0
+--------------------------------------------------
+RESULTS:
+Output (q_out): 1101111101 (Binary)
+New Tally     :  -4
+--------------------------------------------------
+TEST FAIL: Output is wrong. Expected 11_1111_1010
+TALLY FAIL: Expected 4, got  -4.
+$finish called at time : 36 ns : File "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/test_tb.v" Line 93
