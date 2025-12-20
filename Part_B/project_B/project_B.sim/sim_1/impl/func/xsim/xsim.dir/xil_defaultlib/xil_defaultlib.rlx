@@ -1,0 +1,9 @@
+0.6
+2018.3
+Dec  7 2018
+00:33:28
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/B_tb.v,1766149238,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/TCD.v,tb,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/TCD.v,1766254355,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v;C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/vram.v,timing_and_color_driver,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v,1766150851,verilog,,,,mmcm,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/project_B/project_B.sim/sim_1/impl/func/xsim/tb_func_impl.v,1766255825,verilog,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/B_tb.v,,BRAM_SINGLE_MACRO__parameterized0;BRAM_SINGLE_MACRO__parameterized1;BRAM_SINGLE_MACRO_viv_;glbl,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/vram.v,1766043345,verilog,,,,vram,,,,,,,,

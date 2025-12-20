@@ -2,6 +2,6 @@
 2018.3
 Dec  7 2018
 00:33:28
-C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v,1764785072,verilog,,C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_tb.v,,vram_n1,,,,,,,,
-C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_tb.v,1764784448,verilog,,,C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM.v;C:/Users/dimit/Documents/DSL/Lab3/Part_A/VRAM_N.v,VRAM_tb,,,,,,,,
-C:/Users/dimit/Documents/DSL/Lab3/Part_A/project_1/project_1.sim/sim_1/behav/xsim/glbl.v,1544155481,verilog,,,,glbl,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_A/VRAM.v,1766043345,verilog,,,,vram,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_A/VRAM_tb.v,1766043345,verilog,,,C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_A/VRAM.v,VRAM_tb,,,,,,,,
+C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_A/project_1/project_1.sim/sim_1/behav/xsim/glbl.v,1766043345,verilog,,,,glbl,,,,,,,,

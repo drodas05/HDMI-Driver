@@ -3,11 +3,12 @@
 module timing_and_color_driver(
     input clk,
     input rst,
-    output reg activedraw,
-    output reg hsync,
-    output reg vsync,
+    output reg activedraw, //Active high
+    output reg hsync, //Active low
+    output reg vsync, //Active low
     output [2:0] rgb
 );
+    //Timing
     parameter H_ACTIVE  = 640;
     parameter H_FP = 656;
     parameter H_SYNC = 752;   
@@ -87,7 +88,7 @@ module timing_and_color_driver(
         end
 
         HS: begin
-            if(hcounter == (H_SYNC-1) && vcounter > V_ACTIVE )
+            if(hcounter == (H_SYNC-1) && vcounter > (V_ACTIVE-1))
                 next_state = V_P;
             else if(hcounter == (H_SYNC-1))
                 next_state = H_P;
@@ -119,57 +120,58 @@ module timing_and_color_driver(
     //FSM outputs
     always@(state, vcounter, hcounter)begin
         case(state)
-
+   
             AD: begin
                 activedraw = 1'b1;
-                vsync = 1'b0;
-                hsync = 1'b0;
+                vsync = 1'b1;
+                hsync = 1'b1;
                 address_s = {vcounter, hcounter};
             end
             
             H_P: begin
                 activedraw = 1'b0;
-                vsync = 1'b0;
-                hsync = 1'b0;
+                vsync = 1'b1;
+                hsync = 1'b1;
                 address_s = 1'b0;
             end
 
             HS: begin
                 activedraw = 1'b0;
-                vsync = 1'b0;
-                hsync = 1'b1;
+                vsync = 1'b1;
+                hsync = 1'b0;
                 address_s = 1'b0;
             end
 
             V_P: begin
                 activedraw = 1'b0;
-                vsync = 1'b0;
-                hsync = 1'b0;
+                vsync = 1'b1;
+                hsync = 1'b1;
                 address_s = 1'b0;
             end
 
             VS: begin
                 activedraw = 1'b0;
-                vsync = 1'b1;
-                hsync = 1'b0;
+                vsync = 1'b0;
+                hsync = 1'b1;
                 address_s = 1'b0;
             end
 
             HS_VS: begin
                 activedraw = 1'b0;
-                vsync = 1'b1;
-                hsync = 1'b1;
+                vsync = 1'b0;
+                hsync = 1'b0;
                 address_s = 1'b0;
             end
             default: begin
                 activedraw = 1'b0;
-                vsync = 1'b0;
-                hsync = 1'b0;
+                vsync = 1'b1;
+                hsync = 1'b1;
                 address_s = 1'b0;
             end
         endcase
     end
 
+    //Image scaling
     always @(posedge clk, posedge rst) begin
         if(rst) begin
             address_m <= 0;
@@ -178,7 +180,7 @@ module timing_and_color_driver(
             row_start <= 0;
         end
         else begin
-            // 1. Reset at the very top-left of the frame
+            //Reset at the top-left of the frame
             if(vcounter == 0 && hcounter == 0) begin
                 address_m <= 0;
                 row_start <= 0;
@@ -186,52 +188,32 @@ module timing_and_color_driver(
                 v_scale   <= 0;
             end
 
-            // 2. During Active Draw: Horizontal Scaling
+            // Horizontal Scaling
             else if(activedraw) begin
                 if(h_scale == 4) begin
                     h_scale   <= 0;
-                    address_m <= address_m + 1; // Move to next pixel in memory
+                    address_m <= address_m + 1;
                 end
                 else begin
                     h_scale   <= h_scale + 1;
-                    // address_m stays the same (Pixel Repetition)
                 end
             end
 
-            // 3. End of Active Line: Vertical Scaling
-            // We check this right when active draw finishes (hcounter == H_ACTIVE)
+            //Vertical Scaling
             else if(hcounter == H_ACTIVE) begin
                 h_scale <= 0; // Reset horizontal scale for next line
 
-                if(v_scale == 4) begin
-                    // We have drawn this line 5 times. 
-                    // Move to the next logical row in VRAM.
+                if(v_scale == 4) begin 
+                    // Move to the next row in VRAM. 
                     v_scale   <= 0;
-                    row_start <= address_m; // Update row_start to where we are now
+                    row_start <= address_m;
                 end
                 else begin
-                    // We need to draw this SAME line again.
+                    // Draw the same line again.
                     v_scale   <= v_scale + 1;
-                    address_m <= row_start; // REWIND address to start of current row
+                    address_m <= row_start; 
                 end
             end
         end
     end
-/*
-    //Memory counter
-    always@(posedge clk, posedge rst)begin
-        if(rst) begin
-            mem_count <= 0;
-        end
-        else begin
-            if(mem_count == 4)begin
-                mem_count <= 0;
-                address_m <= address_m + 1;
-            end
-            else
-                mem_count <= mem_count + 1;
-        end
-    end
-
-*/
 endmodule

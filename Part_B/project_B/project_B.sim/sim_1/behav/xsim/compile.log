@@ -2,7 +2,7 @@ INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Dig
 INFO: [VRFC 10-311] analyzing module mmcm
 INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:44]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:45]
-INFO: [VRFC 10-2458] undeclared symbol CLKOUT1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:46]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:46]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:47]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:48]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:49]
@@ -12,15 +12,13 @@ INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:53]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:54]
 INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:57]
-INFO: [VRFC 10-2458] undeclared symbol PWRDWN, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:63]
-INFO: [VRFC 10-2458] undeclared symbol RST, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:64]
 INFO: [VRFC 10-311] analyzing module vram
 INFO: [VRFC 10-311] analyzing module timing_and_color_driver
 INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/B_tb.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module mmcm
 INFO: [VRFC 10-2458] undeclared symbol clk0, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:44]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT0B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:45]
-INFO: [VRFC 10-2458] undeclared symbol CLKOUT1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:46]
+INFO: [VRFC 10-2458] undeclared symbol clk1, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:46]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT1B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:47]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT2, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:48]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT2B, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:49]
@@ -30,11 +28,9 @@ INFO: [VRFC 10-2458] undeclared symbol CLKOUT4, assumed default net type wire [C
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT5, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:53]
 INFO: [VRFC 10-2458] undeclared symbol CLKOUT6, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:54]
 INFO: [VRFC 10-2458] undeclared symbol CLKFBOUTB, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:57]
-INFO: [VRFC 10-2458] undeclared symbol PWRDWN, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:63]
-INFO: [VRFC 10-2458] undeclared symbol RST, assumed default net type wire [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:64]
 WARNING: [VRFC 10-3609] overwriting previous definition of module 'mmcm' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/mmcm.v:1]
 INFO: [VRFC 10-311] analyzing module vram
 WARNING: [VRFC 10-3609] overwriting previous definition of module 'vram' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/vram.v:1]
 INFO: [VRFC 10-311] analyzing module timing_and_color_driver
 WARNING: [VRFC 10-3609] overwriting previous definition of module 'timing_and_color_driver' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_B/TCD.v:4]
-INFO: [VRFC 10-311] analyzing module tb_vga_controller
+INFO: [VRFC 10-311] analyzing module tb

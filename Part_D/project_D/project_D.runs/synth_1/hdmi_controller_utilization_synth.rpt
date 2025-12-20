@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-| Date         : Fri Dec 19 17:00:20 2025
+| Date         : Sat Dec 20 22:27:06 2025
 | Host         : Dimitris running 64-bit major release  (build 9200)
 | Command      : report_utilization -file hdmi_controller_utilization_synth.rpt -pb hdmi_controller_utilization_synth.pb
 | Design       : hdmi_controller
@@ -149,18 +149,18 @@ Table of Contents
 +------------+------+---------------------+
 | FDCE       |   81 |        Flop & Latch |
 | LUT6       |   58 |                 LUT |
-| LUT5       |   28 |                 LUT |
-| LUT4       |   18 |                 LUT |
+| LUT5       |   24 |                 LUT |
+| LUT4       |   22 |                 LUT |
 | LUT3       |   13 |                 LUT |
-| LUT2       |   11 |                 LUT |
+| LUT2       |    9 |                 LUT |
 | OBUFDS     |    8 |                  IO |
 | OSERDESE2  |    6 |                  IO |
 | INV        |    4 |                 LUT |
 | CARRY4     |    4 |          CarryLogic |
 | RAMB18E1   |    3 |        Block Memory |
+| LUT1       |    2 |                 LUT |
 | IBUF       |    2 |                  IO |
 | MMCME2_ADV |    1 |               Clock |
-| LUT1       |    1 |                 LUT |
 | FDRE       |    1 |        Flop & Latch |
 | BUFG       |    1 |               Clock |
 +------------+------+---------------------+

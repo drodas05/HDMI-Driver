@@ -1,69 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenRun Id="impl_1" LaunchPart="xc7s50csga324-1" LaunchTime="1764784540">
-  <File Type="BITSTR-BMM" Name="vram_n_bd.bmm"/>
-  <File Type="OPT-METHODOLOGY-DRC" Name="vram_n_methodology_drc_opted.rpt"/>
-  <File Type="INIT-TIMING" Name="vram_n_timing_summary_init.rpt"/>
-  <File Type="ROUTE-PWR" Name="vram_n_power_routed.rpt"/>
   <File Type="PA-TCL" Name="vram_n.tcl"/>
-  <File Type="OPT-TIMING" Name="vram_n_timing_summary_opted.rpt"/>
-  <File Type="OPT-DCP" Name="vram_n_opt.dcp"/>
-  <File Type="ROUTE-PWR-SUM" Name="vram_n_power_summary_routed.pb"/>
+  <File Type="BITSTR-BMM" Name="vram_n_bd.bmm"/>
   <File Type="REPORTS-TCL" Name="vram_n_reports.tcl"/>
-  <File Type="OPT-DRC" Name="vram_n_drc_opted.rpt"/>
+  <File Type="OPT-DCP" Name="vram_n_opt.dcp"/>
   <File Type="OPT-HWDEF" Name="vram_n.hwdef"/>
   <File Type="PWROPT-DCP" Name="vram_n_pwropt.dcp"/>
-  <File Type="PWROPT-DRC" Name="vram_n_drc_pwropted.rpt"/>
-  <File Type="PWROPT-TIMING" Name="vram_n_timing_summary_pwropted.rpt"/>
   <File Type="PLACE-DCP" Name="vram_n_placed.dcp"/>
-  <File Type="PLACE-IO" Name="vram_n_io_placed.rpt"/>
-  <File Type="PLACE-CLK" Name="vram_n_clock_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL" Name="vram_n_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL-PB" Name="vram_n_utilization_placed.pb"/>
-  <File Type="PLACE-CTRL" Name="vram_n_control_sets_placed.rpt"/>
-  <File Type="PLACE-SIMILARITY" Name="vram_n_incremental_reuse_placed.rpt"/>
   <File Type="PLACE-PRE-SIMILARITY" Name="vram_n_incremental_reuse_pre_placed.rpt"/>
   <File Type="BG-BGN" Name="vram_n.bgn"/>
-  <File Type="PLACE-TIMING" Name="vram_n_timing_summary_placed.rpt"/>
   <File Type="POSTPLACE-PWROPT-DCP" Name="vram_n_postplace_pwropt.dcp"/>
   <File Type="BG-BIN" Name="vram_n.bin"/>
-  <File Type="POSTPLACE-PWROPT-TIMING" Name="vram_n_timing_summary_postplace_pwropted.rpt"/>
   <File Type="PHYSOPT-DCP" Name="vram_n_physopt.dcp"/>
-  <File Type="PHYSOPT-DRC" Name="vram_n_drc_physopted.rpt"/>
   <File Type="BITSTR-MSK" Name="vram_n.msk"/>
-  <File Type="PHYSOPT-TIMING" Name="vram_n_timing_summary_physopted.rpt"/>
   <File Type="ROUTE-ERROR-DCP" Name="vram_n_routed_error.dcp"/>
   <File Type="ROUTE-DCP" Name="vram_n_routed.dcp"/>
   <File Type="ROUTE-BLACKBOX-DCP" Name="vram_n_routed_bb.dcp"/>
-  <File Type="ROUTE-DRC" Name="vram_n_drc_routed.rpt"/>
-  <File Type="ROUTE-DRC-PB" Name="vram_n_drc_routed.pb"/>
-  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
   <File Type="BITSTR-LTX" Name="vram_n.ltx"/>
-  <File Type="ROUTE-DRC-RPX" Name="vram_n_drc_routed.rpx"/>
   <File Type="BITSTR-MMI" Name="vram_n.mmi"/>
-  <File Type="ROUTE-METHODOLOGY-DRC" Name="vram_n_methodology_drc_routed.rpt"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="vram_n_methodology_drc_routed.rpx"/>
   <File Type="BITSTR-SYSDEF" Name="vram_n.sysdef"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="vram_n_methodology_drc_routed.pb"/>
-  <File Type="ROUTE-PWR-RPX" Name="vram_n_power_routed.rpx"/>
-  <File Type="ROUTE-STATUS" Name="vram_n_route_status.rpt"/>
-  <File Type="ROUTE-STATUS-PB" Name="vram_n_route_status.pb"/>
-  <File Type="ROUTE-TIMINGSUMMARY" Name="vram_n_timing_summary_routed.rpt"/>
   <File Type="ROUTE-TIMING-PB" Name="vram_n_timing_summary_routed.pb"/>
-  <File Type="ROUTE-TIMING-RPX" Name="vram_n_timing_summary_routed.rpx"/>
-  <File Type="ROUTE-SIMILARITY" Name="vram_n_incremental_reuse_routed.rpt"/>
-  <File Type="ROUTE-CLK" Name="vram_n_clock_utilization_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW" Name="vram_n_bus_skew_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW-PB" Name="vram_n_bus_skew_routed.pb"/>
-  <File Type="ROUTE-BUS-SKEW-RPX" Name="vram_n_bus_skew_routed.rpx"/>
   <File Type="POSTROUTE-PHYSOPT-DCP" Name="vram_n_postroute_physopt.dcp"/>
   <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="vram_n_postroute_physopt_bb.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="vram_n_timing_summary_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="vram_n_timing_summary_postroute_physopted.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="vram_n_timing_summary_postroute_physopted.rpx"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="vram_n_bus_skew_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="vram_n_bus_skew_postroute_physopted.pb"/>
   <File Type="BG-BIT" Name="vram_n.bit"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="vram_n_bus_skew_postroute_physopted.rpx"/>
   <File Type="BITSTR-RBT" Name="vram_n.rbt"/>
   <File Type="BITSTR-NKY" Name="vram_n.nky"/>
   <File Type="BG-DRC" Name="vram_n.drc"/>
@@ -97,9 +56,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2018">
-      <Desc>Default settings for Implementation.</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2018"/>
     <Step Id="init_design"/>
     <Step Id="opt_design"/>
     <Step Id="power_opt_design"/>

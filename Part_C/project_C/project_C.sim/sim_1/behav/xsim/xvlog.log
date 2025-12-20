@@ -1,11 +1,10 @@
 INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoder.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module tm_choice
-WARNING: [VRFC 10-2019] loop variable declaration is not allowed in this mode of verilog [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tm_choice.v:12]
-WARNING: [VRFC 10-2019] loop variable declaration is not allowed in this mode of verilog [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tm_choice.v:17]
 INFO: [VRFC 10-311] analyzing module tmds_encoder
-INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/test_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoding_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tmds_vectors
 INFO: [VRFC 10-311] analyzing module tm_choice
 WARNING: [VRFC 10-3609] overwriting previous definition of module 'tm_choice' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tm_choice.v:1]
 INFO: [VRFC 10-311] analyzing module tmds_encoder
 WARNING: [VRFC 10-3609] overwriting previous definition of module 'tmds_encoder' [C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_C/tmds_encoder.v:3]
-INFO: [VRFC 10-311] analyzing module tb_specific_case
+INFO: [VRFC 10-311] analyzing module tmds_encoder_tb

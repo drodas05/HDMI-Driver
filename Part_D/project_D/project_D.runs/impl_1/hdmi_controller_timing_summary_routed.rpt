@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-| Date         : Fri Dec 19 17:01:24 2025
+| Date         : Sat Dec 20 22:28:13 2025
 | Host         : Dimitris running 64-bit major release  (build 9200)
 | Command      : report_timing_summary -max_paths 10 -file hdmi_controller_timing_summary_routed.rpt -pb hdmi_controller_timing_summary_routed.pb -rpx hdmi_controller_timing_summary_routed.rpx -warn_on_violation
 | Design       : hdmi_controller
@@ -126,7 +126,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-     34.062        0.000                      0                  204        0.084        0.000                      0                  204        3.000        0.000                       0                   106  
+     34.167        0.000                      0                  204        0.081        0.000                      0                  204        3.000        0.000                       0                   106  
 
 
 All user specified timing constraints are met.
@@ -153,7 +153,7 @@ sys_clk  {0.000 5.000}        10.000          100.000
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
 sys_clk                                                                                                                                                         3.000        0.000                       0                     1  
-  clk0             34.062        0.000                      0                  204        0.084        0.000                      0                  204       19.358        0.000                       0                    95  
+  clk0             34.167        0.000                      0                  204        0.081        0.000                      0                  204       19.358        0.000                       0                    95  
   clk1                                                                                                                                                          5.788        0.000                       0                     8  
   fb                                                                                                                                                           38.751        0.000                       0                     2  
 
@@ -213,15 +213,87 @@ High Pulse Width  Fast    MMCME2_ADV/CLKIN1  n/a            2.000         5.000 
 From Clock:  clk0
   To Clock:  clk0
 
-Setup :            0  Failing Endpoints,  Worst Slack       34.062ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.084ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack       34.167ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.081ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack       19.358ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             34.062ns  (required time - arrival time)
+Slack (MET) :             34.167ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/v_scale_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        5.247ns  (logic 1.218ns (23.212%)  route 4.029ns (76.788%))
+  Logic Levels:           3  (LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.103ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.753ns = ( 48.469 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 r  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 r  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 r  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          1.979    14.357    tcd/h_scale[2]_i_3_n_0
+    SLICE_X9Y15          LUT3 (Prop_lut3_I0_O)        0.124    14.481 r  tcd/v_scale[1]_i_1/O
+                         net (fo=1, routed)           0.340    14.821    tcd/v_scale[1]_i_1_n_0
+    SLICE_X9Y15          FDCE                                         r  tcd/v_scale_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.444    48.469    tcd/CLK
+    SLICE_X9Y15          FDCE                                         r  tcd/v_scale_reg[1]/C
+                         clock pessimism              0.718    49.187    
+                         clock uncertainty           -0.152    49.035    
+    SLICE_X9Y15          FDCE (Setup_fdce_C_D)       -0.047    48.988    tcd/v_scale_reg[1]
+  -------------------------------------------------------------------
+                         required time                         48.988    
+                         arrival time                         -14.821    
+  -------------------------------------------------------------------
+                         slack                                 34.167    
+
+Slack (MET) :             34.337ns  (required time - arrival time)
   Source:                 tcd/hcounter_reg[0]/C
                             (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
   Destination:            tcd/FSM_sequential_state_reg[1]/D
@@ -229,675 +301,11 @@ Slack (MET) :             34.062ns  (required time - arrival time)
   Path Group:             clk0
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.496ns  (logic 1.182ns (21.505%)  route 4.314ns (78.495%))
-  Logic Levels:           4  (LUT3=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.817ns = ( 48.533 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.570ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.623     9.570    tcd/CLK
-    SLICE_X4Y19          FDCE                                         r  tcd/hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y19          FDCE (Prop_fdce_C_Q)         0.456    10.026 r  tcd/hcounter_reg[0]/Q
-                         net (fo=10, routed)          1.152    11.178    tcd/hcounter_reg_n_0_[0]
-    SLICE_X3Y21          LUT3 (Prop_lut3_I1_O)        0.152    11.330 f  tcd/hcounter[7]_i_2/O
-                         net (fo=6, routed)           0.790    12.120    tcd/hcounter[7]_i_2_n_0
-    SLICE_X4Y19          LUT5 (Prop_lut5_I4_O)        0.326    12.446 r  tcd/vcounter[9]_i_1/O
-                         net (fo=15, routed)          1.373    13.820    tcd/vcounter[9]_i_1_n_0
-    SLICE_X2Y20          LUT6 (Prop_lut6_I0_O)        0.124    13.944 f  tcd/FSM_sequential_state[1]_i_3/O
-                         net (fo=1, routed)           0.999    14.942    tcd/FSM_sequential_state[1]_i_3_n_0
-    SLICE_X1Y20          LUT6 (Prop_lut6_I1_O)        0.124    15.066 r  tcd/FSM_sequential_state[1]_i_1/O
-                         net (fo=1, routed)           0.000    15.066    tcd/FSM_sequential_state[1]_i_1_n_0
-    SLICE_X1Y20          FDCE                                         r  tcd/FSM_sequential_state_reg[1]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.508    48.533    tcd/CLK
-    SLICE_X1Y20          FDCE                                         r  tcd/FSM_sequential_state_reg[1]/C
-                         clock pessimism              0.718    49.251    
-                         clock uncertainty           -0.152    49.099    
-    SLICE_X1Y20          FDCE (Setup_fdce_C_D)        0.029    49.128    tcd/FSM_sequential_state_reg[1]
-  -------------------------------------------------------------------
-                         required time                         49.128    
-                         arrival time                         -15.066    
-  -------------------------------------------------------------------
-                         slack                                 34.062    
-
-Slack (MET) :             34.075ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/FSM_sequential_state_reg[0]/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.484ns  (logic 1.440ns (26.256%)  route 4.044ns (73.744%))
+  Data Path Delay:        5.223ns  (logic 1.188ns (22.743%)  route 4.035ns (77.256%))
   Logic Levels:           4  (LUT5=2 LUT6=2)
-  Clock Path Skew:        -0.036ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.816ns = ( 48.532 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.570ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.623     9.570    tcd/CLK
-    SLICE_X4Y19          FDCE                                         r  tcd/hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y19          FDCE (Prop_fdce_C_Q)         0.456    10.026 r  tcd/hcounter_reg[0]/Q
-                         net (fo=10, routed)          1.152    11.178    tcd/hcounter_reg_n_0_[0]
-    SLICE_X3Y21          LUT6 (Prop_lut6_I2_O)        0.124    11.302 f  tcd/FSM_sequential_state[2]_i_10/O
-                         net (fo=3, routed)           0.963    12.266    tcd/FSM_sequential_state[2]_i_10_n_0
-    SLICE_X2Y20          LUT5 (Prop_lut5_I0_O)        0.152    12.418 f  tcd/FSM_sequential_state[2]_i_6/O
-                         net (fo=6, routed)           1.117    13.534    tcd/FSM_sequential_state[2]_i_6_n_0
-    SLICE_X1Y20          LUT5 (Prop_lut5_I3_O)        0.376    13.910 r  tcd/FSM_sequential_state[0]_i_2/O
-                         net (fo=1, routed)           0.812    14.722    tcd/next_state__0[0]
-    SLICE_X1Y21          LUT6 (Prop_lut6_I0_O)        0.332    15.054 r  tcd/FSM_sequential_state[0]_i_1/O
-                         net (fo=1, routed)           0.000    15.054    tcd/FSM_sequential_state[0]_i_1_n_0
-    SLICE_X1Y21          FDCE                                         r  tcd/FSM_sequential_state_reg[0]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.507    48.532    tcd/CLK
-    SLICE_X1Y21          FDCE                                         r  tcd/FSM_sequential_state_reg[0]/C
-                         clock pessimism              0.718    49.250    
-                         clock uncertainty           -0.152    49.098    
-    SLICE_X1Y21          FDCE (Setup_fdce_C_D)        0.031    49.129    tcd/FSM_sequential_state_reg[0]
-  -------------------------------------------------------------------
-                         required time                         49.129    
-                         arrival time                         -15.054    
-  -------------------------------------------------------------------
-                         slack                                 34.075    
-
-Slack (MET) :             34.092ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[5]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[11]/CE
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.160ns  (logic 0.952ns (18.449%)  route 4.208ns (81.551%))
-  Logic Levels:           4  (LUT4=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.107ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.748ns = ( 48.464 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.573ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.626     9.573    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[5]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.456    10.029 f  tcd/hcounter_reg[5]/Q
-                         net (fo=13, routed)          1.174    11.202    tcd/hcounter_reg_n_0_[5]
-    SLICE_X2Y20          LUT4 (Prop_lut4_I0_O)        0.124    11.326 r  tcd/h_scale[1]_i_4/O
-                         net (fo=1, routed)           0.452    11.778    tcd/h_scale[1]_i_4_n_0
-    SLICE_X2Y20          LUT5 (Prop_lut5_I0_O)        0.124    11.902 r  tcd/h_scale[1]_i_2/O
-                         net (fo=5, routed)           0.320    12.222    tcd/h_scale[1]_i_2_n_0
-    SLICE_X4Y20          LUT6 (Prop_lut6_I5_O)        0.124    12.346 f  tcd/h_scale[2]_i_3/O
-                         net (fo=36, routed)          1.007    13.353    tcd/h_scale[2]_i_3_n_0
-    SLICE_X3Y18          LUT6 (Prop_lut6_I0_O)        0.124    13.477 r  tcd/address_m[13]_i_1/O
-                         net (fo=15, routed)          1.256    14.733    tcd/address_m[13]_i_1_n_0
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[11]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.439    48.464    tcd/CLK
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[11]/C
-                         clock pessimism              0.718    49.182    
-                         clock uncertainty           -0.152    49.030    
-    SLICE_X9Y19          FDCE (Setup_fdce_C_CE)      -0.205    48.825    tcd/address_m_reg[11]
-  -------------------------------------------------------------------
-                         required time                         48.825    
-                         arrival time                         -14.733    
-  -------------------------------------------------------------------
-                         slack                                 34.092    
-
-Slack (MET) :             34.092ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[5]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[13]/CE
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.160ns  (logic 0.952ns (18.449%)  route 4.208ns (81.551%))
-  Logic Levels:           4  (LUT4=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.107ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.748ns = ( 48.464 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.573ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.626     9.573    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[5]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.456    10.029 f  tcd/hcounter_reg[5]/Q
-                         net (fo=13, routed)          1.174    11.202    tcd/hcounter_reg_n_0_[5]
-    SLICE_X2Y20          LUT4 (Prop_lut4_I0_O)        0.124    11.326 r  tcd/h_scale[1]_i_4/O
-                         net (fo=1, routed)           0.452    11.778    tcd/h_scale[1]_i_4_n_0
-    SLICE_X2Y20          LUT5 (Prop_lut5_I0_O)        0.124    11.902 r  tcd/h_scale[1]_i_2/O
-                         net (fo=5, routed)           0.320    12.222    tcd/h_scale[1]_i_2_n_0
-    SLICE_X4Y20          LUT6 (Prop_lut6_I5_O)        0.124    12.346 f  tcd/h_scale[2]_i_3/O
-                         net (fo=36, routed)          1.007    13.353    tcd/h_scale[2]_i_3_n_0
-    SLICE_X3Y18          LUT6 (Prop_lut6_I0_O)        0.124    13.477 r  tcd/address_m[13]_i_1/O
-                         net (fo=15, routed)          1.256    14.733    tcd/address_m[13]_i_1_n_0
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[13]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.439    48.464    tcd/CLK
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[13]/C
-                         clock pessimism              0.718    49.182    
-                         clock uncertainty           -0.152    49.030    
-    SLICE_X9Y19          FDCE (Setup_fdce_C_CE)      -0.205    48.825    tcd/address_m_reg[13]
-  -------------------------------------------------------------------
-                         required time                         48.825    
-                         arrival time                         -14.733    
-  -------------------------------------------------------------------
-                         slack                                 34.092    
-
-Slack (MET) :             34.092ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[5]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[9]/CE
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.160ns  (logic 0.952ns (18.449%)  route 4.208ns (81.551%))
-  Logic Levels:           4  (LUT4=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.107ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.748ns = ( 48.464 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.573ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.626     9.573    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[5]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.456    10.029 f  tcd/hcounter_reg[5]/Q
-                         net (fo=13, routed)          1.174    11.202    tcd/hcounter_reg_n_0_[5]
-    SLICE_X2Y20          LUT4 (Prop_lut4_I0_O)        0.124    11.326 r  tcd/h_scale[1]_i_4/O
-                         net (fo=1, routed)           0.452    11.778    tcd/h_scale[1]_i_4_n_0
-    SLICE_X2Y20          LUT5 (Prop_lut5_I0_O)        0.124    11.902 r  tcd/h_scale[1]_i_2/O
-                         net (fo=5, routed)           0.320    12.222    tcd/h_scale[1]_i_2_n_0
-    SLICE_X4Y20          LUT6 (Prop_lut6_I5_O)        0.124    12.346 f  tcd/h_scale[2]_i_3/O
-                         net (fo=36, routed)          1.007    13.353    tcd/h_scale[2]_i_3_n_0
-    SLICE_X3Y18          LUT6 (Prop_lut6_I0_O)        0.124    13.477 r  tcd/address_m[13]_i_1/O
-                         net (fo=15, routed)          1.256    14.733    tcd/address_m[13]_i_1_n_0
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[9]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.439    48.464    tcd/CLK
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[9]/C
-                         clock pessimism              0.718    49.182    
-                         clock uncertainty           -0.152    49.030    
-    SLICE_X9Y19          FDCE (Setup_fdce_C_CE)      -0.205    48.825    tcd/address_m_reg[9]
-  -------------------------------------------------------------------
-                         required time                         48.825    
-                         arrival time                         -14.733    
-  -------------------------------------------------------------------
-                         slack                                 34.092    
-
-Slack (MET) :             34.124ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[5]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/vram/tcd/vram/RAMB18E1_Blue_cooolgate_en_gate_1_cooolDelFlop/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.301ns  (logic 0.952ns (17.958%)  route 4.349ns (82.042%))
-  Logic Levels:           4  (LUT4=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.108ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.747ns = ( 48.463 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.573ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.626     9.573    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[5]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.456    10.029 f  tcd/hcounter_reg[5]/Q
-                         net (fo=13, routed)          1.174    11.202    tcd/hcounter_reg_n_0_[5]
-    SLICE_X2Y20          LUT4 (Prop_lut4_I0_O)        0.124    11.326 r  tcd/h_scale[1]_i_4/O
-                         net (fo=1, routed)           0.452    11.778    tcd/h_scale[1]_i_4_n_0
-    SLICE_X2Y20          LUT5 (Prop_lut5_I0_O)        0.124    11.902 r  tcd/h_scale[1]_i_2/O
-                         net (fo=5, routed)           0.320    12.222    tcd/h_scale[1]_i_2_n_0
-    SLICE_X4Y20          LUT6 (Prop_lut6_I5_O)        0.124    12.346 f  tcd/h_scale[2]_i_3/O
-                         net (fo=36, routed)          1.007    13.353    tcd/h_scale[2]_i_3_n_0
-    SLICE_X3Y18          LUT6 (Prop_lut6_I0_O)        0.124    13.477 r  tcd/address_m[13]_i_1/O
-                         net (fo=15, routed)          1.397    14.874    tcd/vram/pwropt
-    SLICE_X8Y21          FDCE                                         r  tcd/vram/tcd/vram/RAMB18E1_Blue_cooolgate_en_gate_1_cooolDelFlop/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.438    48.463    tcd/vram/CLK
-    SLICE_X8Y21          FDCE                                         r  tcd/vram/tcd/vram/RAMB18E1_Blue_cooolgate_en_gate_1_cooolDelFlop/C
-                         clock pessimism              0.718    49.181    
-                         clock uncertainty           -0.152    49.029    
-    SLICE_X8Y21          FDCE (Setup_fdce_C_D)       -0.031    48.998    tcd/vram/tcd/vram/RAMB18E1_Blue_cooolgate_en_gate_1_cooolDelFlop
-  -------------------------------------------------------------------
-                         required time                         48.998    
-                         arrival time                         -14.874    
-  -------------------------------------------------------------------
-                         slack                                 34.124    
-
-Slack (MET) :             34.158ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[9]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/FSM_sequential_state_reg[2]/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.413ns  (logic 1.182ns (21.835%)  route 4.231ns (78.165%))
-  Logic Levels:           4  (LUT4=1 LUT5=2 LUT6=1)
-  Clock Path Skew:        -0.024ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.817ns = ( 48.533 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.573ns
-    Clock Pessimism Removal (CPR):    0.732ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.626     9.573    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[9]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.456    10.029 f  tcd/hcounter_reg[9]/Q
-                         net (fo=9, routed)           1.199    11.228    tcd/hcounter_reg_n_0_[9]
-    SLICE_X3Y19          LUT4 (Prop_lut4_I0_O)        0.124    11.352 f  tcd/hcounter[5]_i_2/O
-                         net (fo=4, routed)           0.987    12.339    tcd/hcounter[5]_i_2_n_0
-    SLICE_X4Y20          LUT5 (Prop_lut5_I4_O)        0.124    12.463 r  tcd/hcounter[5]_i_3/O
-                         net (fo=8, routed)           1.236    13.698    tcd/hcounter[5]_i_3_n_0
-    SLICE_X1Y19          LUT5 (Prop_lut5_I2_O)        0.152    13.850 r  tcd/FSM_sequential_state[2]_i_2/O
-                         net (fo=1, routed)           0.810    14.660    tcd/next_state__0[2]
-    SLICE_X1Y20          LUT6 (Prop_lut6_I0_O)        0.326    14.986 r  tcd/FSM_sequential_state[2]_i_1/O
-                         net (fo=1, routed)           0.000    14.986    tcd/FSM_sequential_state[2]_i_1_n_0
-    SLICE_X1Y20          FDCE                                         r  tcd/FSM_sequential_state_reg[2]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.508    48.533    tcd/CLK
-    SLICE_X1Y20          FDCE                                         r  tcd/FSM_sequential_state_reg[2]/C
-                         clock pessimism              0.732    49.265    
-                         clock uncertainty           -0.152    49.113    
-    SLICE_X1Y20          FDCE (Setup_fdce_C_D)        0.031    49.144    tcd/FSM_sequential_state_reg[2]
-  -------------------------------------------------------------------
-                         required time                         49.144    
-                         arrival time                         -14.986    
-  -------------------------------------------------------------------
-                         slack                                 34.158    
-
-Slack (MET) :             34.244ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[5]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[0]/CE
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        5.009ns  (logic 0.952ns (19.004%)  route 4.057ns (80.996%))
-  Logic Levels:           4  (LUT4=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.106ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.749ns = ( 48.465 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.573ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.626     9.573    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[5]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.456    10.029 f  tcd/hcounter_reg[5]/Q
-                         net (fo=13, routed)          1.174    11.202    tcd/hcounter_reg_n_0_[5]
-    SLICE_X2Y20          LUT4 (Prop_lut4_I0_O)        0.124    11.326 r  tcd/h_scale[1]_i_4/O
-                         net (fo=1, routed)           0.452    11.778    tcd/h_scale[1]_i_4_n_0
-    SLICE_X2Y20          LUT5 (Prop_lut5_I0_O)        0.124    11.902 r  tcd/h_scale[1]_i_2/O
-                         net (fo=5, routed)           0.320    12.222    tcd/h_scale[1]_i_2_n_0
-    SLICE_X4Y20          LUT6 (Prop_lut6_I5_O)        0.124    12.346 f  tcd/h_scale[2]_i_3/O
-                         net (fo=36, routed)          1.007    13.353    tcd/h_scale[2]_i_3_n_0
-    SLICE_X3Y18          LUT6 (Prop_lut6_I0_O)        0.124    13.477 r  tcd/address_m[13]_i_1/O
-                         net (fo=15, routed)          1.105    14.582    tcd/address_m[13]_i_1_n_0
-    SLICE_X9Y18          FDCE                                         r  tcd/address_m_reg[0]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.440    48.465    tcd/CLK
-    SLICE_X9Y18          FDCE                                         r  tcd/address_m_reg[0]/C
-                         clock pessimism              0.718    49.183    
-                         clock uncertainty           -0.152    49.031    
-    SLICE_X9Y18          FDCE (Setup_fdce_C_CE)      -0.205    48.826    tcd/address_m_reg[0]
-  -------------------------------------------------------------------
-                         required time                         48.826    
-                         arrival time                         -14.582    
-  -------------------------------------------------------------------
-                         slack                                 34.244    
-
-Slack (MET) :             34.683ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/hcounter_reg[9]/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        4.765ns  (logic 1.291ns (27.094%)  route 3.474ns (72.906%))
-  Logic Levels:           3  (LUT3=1 LUT5=2)
-  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    8.817ns = ( 48.533 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.570ns
-    Clock Pessimism Removal (CPR):    0.718ns
-  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.296ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.711     7.646    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.623     9.570    tcd/CLK
-    SLICE_X4Y19          FDCE                                         r  tcd/hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y19          FDCE (Prop_fdce_C_Q)         0.456    10.026 r  tcd/hcounter_reg[0]/Q
-                         net (fo=10, routed)          1.152    11.178    tcd/hcounter_reg_n_0_[0]
-    SLICE_X3Y21          LUT3 (Prop_lut3_I1_O)        0.152    11.330 f  tcd/hcounter[7]_i_2/O
-                         net (fo=6, routed)           1.021    12.351    tcd/hcounter[7]_i_2_n_0
-    SLICE_X3Y19          LUT5 (Prop_lut5_I0_O)        0.356    12.707 r  tcd/hcounter[9]_i_2/O
-                         net (fo=2, routed)           0.688    13.395    tcd/hcounter[9]_i_2_n_0
-    SLICE_X3Y19          LUT5 (Prop_lut5_I3_O)        0.327    13.722 r  tcd/hcounter[9]_i_1/O
-                         net (fo=1, routed)           0.613    14.335    tcd/hcounter[9]_i_1_n_0
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[9]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)      39.716    39.716 r  
-    F14                                               0.000    39.716 r  clk (IN)
-                         net (fo=0)                   0.000    39.716    clk
-    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.631    46.770    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.508    48.533    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[9]/C
-                         clock pessimism              0.718    49.251    
-                         clock uncertainty           -0.152    49.099    
-    SLICE_X3Y19          FDCE (Setup_fdce_C_D)       -0.081    49.018    tcd/hcounter_reg[9]
-  -------------------------------------------------------------------
-                         required time                         49.018    
-                         arrival time                         -14.335    
-  -------------------------------------------------------------------
-                         slack                                 34.683    
-
-Slack (MET) :             34.735ns  (required time - arrival time)
-  Source:                 tcd/hcounter_reg[5]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[1]/CE
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
-  Data Path Delay:        4.623ns  (logic 0.952ns (20.594%)  route 3.671ns (79.406%))
-  Logic Levels:           4  (LUT4=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    8.818ns = ( 48.534 - 39.716 ) 
-    Source Clock Delay      (SCD):    9.573ns
+    Source Clock Delay      (SCD):    9.569ns
     Clock Pessimism Removal (CPR):    0.718ns
   Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -916,23 +324,23 @@ Slack (MET) :             34.735ns  (required time - arrival time)
                          net (fo=1, routed)           1.666     4.446    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.711     7.646    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          1.626     9.573    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[5]/C
+                         net (fo=93, routed)          1.622     9.569    tcd/CLK
+    SLICE_X4Y20          FDCE                                         r  tcd/hcounter_reg[0]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.456    10.029 f  tcd/hcounter_reg[5]/Q
-                         net (fo=13, routed)          1.174    11.202    tcd/hcounter_reg_n_0_[5]
-    SLICE_X2Y20          LUT4 (Prop_lut4_I0_O)        0.124    11.326 r  tcd/h_scale[1]_i_4/O
-                         net (fo=1, routed)           0.452    11.778    tcd/h_scale[1]_i_4_n_0
-    SLICE_X2Y20          LUT5 (Prop_lut5_I0_O)        0.124    11.902 r  tcd/h_scale[1]_i_2/O
-                         net (fo=5, routed)           0.320    12.222    tcd/h_scale[1]_i_2_n_0
-    SLICE_X4Y20          LUT6 (Prop_lut6_I5_O)        0.124    12.346 f  tcd/h_scale[2]_i_3/O
-                         net (fo=36, routed)          1.007    13.353    tcd/h_scale[2]_i_3_n_0
-    SLICE_X3Y18          LUT6 (Prop_lut6_I0_O)        0.124    13.477 r  tcd/address_m[13]_i_1/O
-                         net (fo=15, routed)          0.718    14.196    tcd/address_m[13]_i_1_n_0
-    SLICE_X6Y17          FDCE                                         r  tcd/address_m_reg[1]/CE
+    SLICE_X4Y20          FDCE (Prop_fdce_C_Q)         0.456    10.025 r  tcd/hcounter_reg[0]/Q
+                         net (fo=11, routed)          1.272    11.296    tcd/hcounter_reg_n_0_[0]
+    SLICE_X4Y20          LUT5 (Prop_lut5_I3_O)        0.152    11.448 f  tcd/hcounter[9]_i_2/O
+                         net (fo=9, routed)           0.790    12.239    tcd/hcounter[9]_i_2_n_0
+    SLICE_X2Y18          LUT5 (Prop_lut5_I2_O)        0.332    12.571 f  tcd/FSM_sequential_state[1]_i_3/O
+                         net (fo=1, routed)           0.946    13.517    tcd/FSM_sequential_state[1]_i_3_n_0
+    SLICE_X1Y20          LUT6 (Prop_lut6_I0_O)        0.124    13.641 r  tcd/FSM_sequential_state[1]_i_2/O
+                         net (fo=1, routed)           1.027    14.668    tcd/next_state__0[1]
+    SLICE_X0Y18          LUT6 (Prop_lut6_I0_O)        0.124    14.792 r  tcd/FSM_sequential_state[1]_i_1/O
+                         net (fo=1, routed)           0.000    14.792    tcd/FSM_sequential_state[1]_i_1_n_0
+    SLICE_X0Y18          FDCE                                         r  tcd/FSM_sequential_state_reg[1]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk0 rise edge)      39.716    39.716 r  
@@ -945,19 +353,595 @@ Slack (MET) :             34.735ns  (required time - arrival time)
                          net (fo=1, routed)           1.587    43.936    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.631    46.770    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          1.509    48.534    tcd/CLK
-    SLICE_X6Y17          FDCE                                         r  tcd/address_m_reg[1]/C
+    SLICE_X0Y18          FDCE                                         r  tcd/FSM_sequential_state_reg[1]/C
                          clock pessimism              0.718    49.252    
                          clock uncertainty           -0.152    49.100    
-    SLICE_X6Y17          FDCE (Setup_fdce_C_CE)      -0.169    48.931    tcd/address_m_reg[1]
+    SLICE_X0Y18          FDCE (Setup_fdce_C_D)        0.029    49.129    tcd/FSM_sequential_state_reg[1]
   -------------------------------------------------------------------
-                         required time                         48.931    
-                         arrival time                         -14.195    
+                         required time                         49.129    
+                         arrival time                         -14.792    
   -------------------------------------------------------------------
-                         slack                                 34.735    
+                         slack                                 34.337    
+
+Slack (MET) :             34.390ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/address_m_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        5.099ns  (logic 1.218ns (23.888%)  route 3.881ns (76.112%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.104ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.752ns = ( 48.468 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 r  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 r  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 r  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          2.170    14.549    tcd/h_scale[2]_i_3_n_0
+    SLICE_X9Y16          LUT6 (Prop_lut6_I0_O)        0.124    14.673 r  tcd/address_m[1]_i_1/O
+                         net (fo=1, routed)           0.000    14.673    tcd/address_m[1]_i_1_n_0
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.443    48.468    tcd/CLK
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[1]/C
+                         clock pessimism              0.718    49.186    
+                         clock uncertainty           -0.152    49.034    
+    SLICE_X9Y16          FDCE (Setup_fdce_C_D)        0.029    49.063    tcd/address_m_reg[1]
+  -------------------------------------------------------------------
+                         required time                         49.063    
+                         arrival time                         -14.673    
+  -------------------------------------------------------------------
+                         slack                                 34.390    
+
+Slack (MET) :             34.392ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/address_m_reg[3]/D
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        5.099ns  (logic 1.218ns (23.888%)  route 3.881ns (76.112%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.104ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.752ns = ( 48.468 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 r  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 r  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 r  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          2.170    14.549    tcd/h_scale[2]_i_3_n_0
+    SLICE_X9Y16          LUT6 (Prop_lut6_I0_O)        0.124    14.673 r  tcd/address_m[3]_i_1/O
+                         net (fo=1, routed)           0.000    14.673    tcd/address_m[3]_i_1_n_0
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.443    48.468    tcd/CLK
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[3]/C
+                         clock pessimism              0.718    49.186    
+                         clock uncertainty           -0.152    49.034    
+    SLICE_X9Y16          FDCE (Setup_fdce_C_D)        0.031    49.065    tcd/address_m_reg[3]
+  -------------------------------------------------------------------
+                         required time                         49.065    
+                         arrival time                         -14.673    
+  -------------------------------------------------------------------
+                         slack                                 34.392    
+
+Slack (MET) :             34.393ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/address_m_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        5.098ns  (logic 1.218ns (23.893%)  route 3.880ns (76.107%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.104ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.752ns = ( 48.468 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 r  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 r  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 r  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          2.169    14.548    tcd/h_scale[2]_i_3_n_0
+    SLICE_X9Y16          LUT6 (Prop_lut6_I0_O)        0.124    14.672 r  tcd/address_m[2]_i_1/O
+                         net (fo=1, routed)           0.000    14.672    tcd/address_m[2]_i_1_n_0
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.443    48.468    tcd/CLK
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[2]/C
+                         clock pessimism              0.718    49.186    
+                         clock uncertainty           -0.152    49.034    
+    SLICE_X9Y16          FDCE (Setup_fdce_C_D)        0.031    49.065    tcd/address_m_reg[2]
+  -------------------------------------------------------------------
+                         required time                         49.065    
+                         arrival time                         -14.672    
+  -------------------------------------------------------------------
+                         slack                                 34.393    
+
+Slack (MET) :             34.546ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/address_m_reg[8]/D
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        4.945ns  (logic 1.218ns (24.632%)  route 3.727ns (75.368%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.105ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.751ns = ( 48.467 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 r  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 r  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 r  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          2.016    14.395    tcd/h_scale[2]_i_3_n_0
+    SLICE_X9Y17          LUT6 (Prop_lut6_I0_O)        0.124    14.519 r  tcd/address_m[8]_i_1/O
+                         net (fo=1, routed)           0.000    14.519    tcd/address_m[8]_i_1_n_0
+    SLICE_X9Y17          FDCE                                         r  tcd/address_m_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.442    48.467    tcd/CLK
+    SLICE_X9Y17          FDCE                                         r  tcd/address_m_reg[8]/C
+                         clock pessimism              0.718    49.185    
+                         clock uncertainty           -0.152    49.033    
+    SLICE_X9Y17          FDCE (Setup_fdce_C_D)        0.032    49.065    tcd/address_m_reg[8]
+  -------------------------------------------------------------------
+                         required time                         49.065    
+                         arrival time                         -14.519    
+  -------------------------------------------------------------------
+                         slack                                 34.546    
+
+Slack (MET) :             34.550ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/address_m_reg[7]/D
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        4.940ns  (logic 1.218ns (24.657%)  route 3.722ns (75.343%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.105ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.751ns = ( 48.467 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 r  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 r  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 r  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          2.011    14.390    tcd/h_scale[2]_i_3_n_0
+    SLICE_X9Y17          LUT6 (Prop_lut6_I0_O)        0.124    14.514 r  tcd/address_m[7]_i_1/O
+                         net (fo=1, routed)           0.000    14.514    tcd/address_m[7]_i_1_n_0
+    SLICE_X9Y17          FDCE                                         r  tcd/address_m_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.442    48.467    tcd/CLK
+    SLICE_X9Y17          FDCE                                         r  tcd/address_m_reg[7]/C
+                         clock pessimism              0.718    49.185    
+                         clock uncertainty           -0.152    49.033    
+    SLICE_X9Y17          FDCE (Setup_fdce_C_D)        0.031    49.064    tcd/address_m_reg[7]
+  -------------------------------------------------------------------
+                         required time                         49.064    
+                         arrival time                         -14.514    
+  -------------------------------------------------------------------
+                         slack                                 34.550    
+
+Slack (MET) :             34.658ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/row_start_reg[2]/CE
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        4.598ns  (logic 1.218ns (26.489%)  route 3.380ns (73.511%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.103ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.753ns = ( 48.469 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 f  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 f  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 f  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          0.460    12.838    tcd/h_scale[2]_i_3_n_0
+    SLICE_X5Y19          LUT6 (Prop_lut6_I5_O)        0.124    12.962 r  tcd/v_scale[2]_i_1/O
+                         net (fo=17, routed)          1.210    14.172    tcd/v_scale[2]_i_1_n_0
+    SLICE_X9Y15          FDCE                                         r  tcd/row_start_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.444    48.469    tcd/CLK
+    SLICE_X9Y15          FDCE                                         r  tcd/row_start_reg[2]/C
+                         clock pessimism              0.718    49.187    
+                         clock uncertainty           -0.152    49.035    
+    SLICE_X9Y15          FDCE (Setup_fdce_C_CE)      -0.205    48.830    tcd/row_start_reg[2]
+  -------------------------------------------------------------------
+                         required time                         48.830    
+                         arrival time                         -14.172    
+  -------------------------------------------------------------------
+                         slack                                 34.658    
+
+Slack (MET) :             34.658ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/v_scale_reg[0]/CE
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        4.598ns  (logic 1.218ns (26.489%)  route 3.380ns (73.511%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.103ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.753ns = ( 48.469 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 f  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 f  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 f  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          0.460    12.838    tcd/h_scale[2]_i_3_n_0
+    SLICE_X5Y19          LUT6 (Prop_lut6_I5_O)        0.124    12.962 r  tcd/v_scale[2]_i_1/O
+                         net (fo=17, routed)          1.210    14.172    tcd/v_scale[2]_i_1_n_0
+    SLICE_X9Y15          FDCE                                         r  tcd/v_scale_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.444    48.469    tcd/CLK
+    SLICE_X9Y15          FDCE                                         r  tcd/v_scale_reg[0]/C
+                         clock pessimism              0.718    49.187    
+                         clock uncertainty           -0.152    49.035    
+    SLICE_X9Y15          FDCE (Setup_fdce_C_CE)      -0.205    48.830    tcd/v_scale_reg[0]
+  -------------------------------------------------------------------
+                         required time                         48.830    
+                         arrival time                         -14.172    
+  -------------------------------------------------------------------
+                         slack                                 34.658    
+
+Slack (MET) :             34.658ns  (required time - arrival time)
+  Source:                 tcd/hcounter_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/v_scale_reg[1]/CE
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            39.716ns  (clk0 rise@39.716ns - clk0 rise@0.000ns)
+  Data Path Delay:        4.598ns  (logic 1.218ns (26.489%)  route 3.380ns (73.511%))
+  Logic Levels:           3  (LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.103ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    8.753ns = ( 48.469 - 39.716 ) 
+    Source Clock Delay      (SCD):    9.574ns
+    Clock Pessimism Removal (CPR):    0.718ns
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.296ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.458     1.458 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.692    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.780 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.666     4.446    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     4.542 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           2.243     6.785    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.150     6.935 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.711     7.646    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.300     7.946 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.627     9.574    tcd/CLK
+    SLICE_X0Y18          FDCE                                         r  tcd/hcounter_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y18          FDCE (Prop_fdce_C_Q)         0.419     9.993 f  tcd/hcounter_reg[7]/Q
+                         net (fo=11, routed)          1.207    11.199    tcd/hcounter_reg_n_0_[7]
+    SLICE_X2Y19          LUT4 (Prop_lut4_I3_O)        0.327    11.526 f  tcd/h_scale[2]_i_6/O
+                         net (fo=1, routed)           0.504    12.030    tcd/h_scale[2]_i_6_n_0
+    SLICE_X3Y19          LUT6 (Prop_lut6_I1_O)        0.348    12.378 f  tcd/h_scale[2]_i_3/O
+                         net (fo=36, routed)          0.460    12.838    tcd/h_scale[2]_i_3_n_0
+    SLICE_X5Y19          LUT6 (Prop_lut6_I5_O)        0.124    12.962 r  tcd/v_scale[2]_i_1/O
+                         net (fo=17, routed)          1.210    14.172    tcd/v_scale[2]_i_1_n_0
+    SLICE_X9Y15          FDCE                                         r  tcd/v_scale_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)      39.716    39.716 r  
+    F14                                               0.000    39.716 r  clk (IN)
+                         net (fo=0)                   0.000    39.716    clk
+    F14                  IBUF (Prop_ibuf_I_O)         1.388    41.104 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.266    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083    42.349 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           1.587    43.936    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    44.027 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.990    46.018    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.121    46.139 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.631    46.770    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.255    47.025 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          1.444    48.469    tcd/CLK
+    SLICE_X9Y15          FDCE                                         r  tcd/v_scale_reg[1]/C
+                         clock pessimism              0.718    49.187    
+                         clock uncertainty           -0.152    49.035    
+    SLICE_X9Y15          FDCE (Setup_fdce_C_CE)      -0.205    48.830    tcd/v_scale_reg[1]
+  -------------------------------------------------------------------
+                         required time                         48.830    
+                         arrival time                         -14.172    
+  -------------------------------------------------------------------
+                         slack                                 34.658    
 
 
 
@@ -965,6 +949,68 @@ Slack (MET) :             34.735ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
+Slack (MET) :             0.081ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[6]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/vram/RAMB18E1_Red/ADDRARDADDR[6]
+                            (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
+  Data Path Delay:        0.321ns  (logic 0.141ns (43.960%)  route 0.180ns (56.040%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.056ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.964ns
+    Source Clock Delay      (SCD):    2.988ns
+    Clock Pessimism Removal (CPR):    0.919ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.266     2.337    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.559     2.988    tcd/CLK
+    SLICE_X9Y18          FDCE                                         r  tcd/address_m_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y18          FDCE (Prop_fdce_C_Q)         0.141     3.129 r  tcd/address_m_reg[6]/Q
+                         net (fo=6, routed)           0.180     3.309    tcd/vram/RAMB18E1_Blue_1[6]
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/ADDRARDADDR[6]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.300     2.984    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.869     3.964    tcd/vram/CLK
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/CLKARDCLK
+                         clock pessimism             -0.919     3.044    
+    RAMB18_X0Y6          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[6])
+                                                      0.183     3.227    tcd/vram/RAMB18E1_Red
+  -------------------------------------------------------------------
+                         required time                         -3.227    
+                         arrival time                           3.309    
+  -------------------------------------------------------------------
+                         slack                                  0.081    
+
 Slack (MET) :             0.084ns  (arrival time - required time)
   Source:                 red_ser/pwup_rst_reg/C
                             (rising edge-triggered cell FDRE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
@@ -992,7 +1038,7 @@ Slack (MET) :             0.084ns  (arrival time - required time)
                          net (fo=1, routed)           0.489     1.206    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.266     2.337    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          0.583     3.012    red_ser/CLK
@@ -1000,7 +1046,7 @@ Slack (MET) :             0.084ns  (arrival time - required time)
   -------------------------------------------------------------------    -------------------
     SLICE_X0Y23          FDRE (Prop_fdre_C_Q)         0.141     3.153 r  red_ser/pwup_rst_reg/Q
                          net (fo=1, routed)           0.173     3.325    red_ser/blue_ser/pwup_rst
-    SLICE_X0Y23          LUT2 (Prop_lut2_I0_O)        0.045     3.370 r  red_ser/primary_i_2/O
+    SLICE_X0Y23          LUT2 (Prop_lut2_I1_O)        0.045     3.370 r  red_ser/primary_i_2/O
                          net (fo=6, routed)           0.318     3.689    green_ser/RST0
     OLOGIC_X0Y22         OSERDESE2                                    r  green_ser/primary/RST
   -------------------------------------------------------------------    -------------------
@@ -1015,7 +1061,7 @@ Slack (MET) :             0.084ns  (arrival time - required time)
                          net (fo=1, routed)           0.534     1.481    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.300     2.984    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          0.851     3.945    green_ser/CLK
@@ -1028,6 +1074,68 @@ Slack (MET) :             0.084ns  (arrival time - required time)
                          arrival time                           3.689    
   -------------------------------------------------------------------
                          slack                                  0.084    
+
+Slack (MET) :             0.097ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/vram/RAMB18E1_Red/ADDRARDADDR[1]
+                            (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
+  Data Path Delay:        0.335ns  (logic 0.141ns (42.138%)  route 0.194ns (57.862%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.054ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.964ns
+    Source Clock Delay      (SCD):    2.990ns
+    Clock Pessimism Removal (CPR):    0.919ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.266     2.337    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.561     2.990    tcd/CLK
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y16          FDCE (Prop_fdce_C_Q)         0.141     3.131 r  tcd/address_m_reg[1]/Q
+                         net (fo=6, routed)           0.194     3.324    tcd/vram/RAMB18E1_Blue_1[1]
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/ADDRARDADDR[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.300     2.984    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.869     3.964    tcd/vram/CLK
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/CLKARDCLK
+                         clock pessimism             -0.919     3.044    
+    RAMB18_X0Y6          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[1])
+                                                      0.183     3.227    tcd/vram/RAMB18E1_Red
+  -------------------------------------------------------------------
+                         required time                         -3.227    
+                         arrival time                           3.324    
+  -------------------------------------------------------------------
+                         slack                                  0.097    
 
 Slack (MET) :             0.119ns  (arrival time - required time)
   Source:                 red_ser/pwup_rst_reg/C
@@ -1056,7 +1164,7 @@ Slack (MET) :             0.119ns  (arrival time - required time)
                          net (fo=1, routed)           0.489     1.206    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.266     2.337    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          0.583     3.012    red_ser/CLK
@@ -1064,7 +1172,7 @@ Slack (MET) :             0.119ns  (arrival time - required time)
   -------------------------------------------------------------------    -------------------
     SLICE_X0Y23          FDRE (Prop_fdre_C_Q)         0.141     3.153 r  red_ser/pwup_rst_reg/Q
                          net (fo=1, routed)           0.173     3.325    red_ser/blue_ser/pwup_rst
-    SLICE_X0Y23          LUT2 (Prop_lut2_I0_O)        0.045     3.370 r  red_ser/primary_i_2/O
+    SLICE_X0Y23          LUT2 (Prop_lut2_I1_O)        0.045     3.370 r  red_ser/primary_i_2/O
                          net (fo=6, routed)           0.352     3.723    red_ser/RST0
     OLOGIC_X0Y25         OSERDESE2                                    r  red_ser/secondary/RST
   -------------------------------------------------------------------    -------------------
@@ -1079,7 +1187,7 @@ Slack (MET) :             0.119ns  (arrival time - required time)
                          net (fo=1, routed)           0.534     1.481    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.300     2.984    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          0.850     3.944    red_ser/CLK
@@ -1093,82 +1201,19 @@ Slack (MET) :             0.119ns  (arrival time - required time)
   -------------------------------------------------------------------
                          slack                                  0.119    
 
-Slack (MET) :             0.145ns  (arrival time - required time)
-  Source:                 tcd/row_start_reg[2]/C
+Slack (MET) :             0.141ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[2]/C
                             (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[2]/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.250ns  (logic 0.186ns (74.383%)  route 0.064ns (25.617%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    3.949ns
-    Source Clock Delay      (SCD):    3.015ns
-    Clock Pessimism Removal (CPR):    0.921ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.266     2.337    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.586     3.015    tcd/CLK
-    SLICE_X4Y18          FDCE                                         r  tcd/row_start_reg[2]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y18          FDCE (Prop_fdce_C_Q)         0.141     3.156 r  tcd/row_start_reg[2]/Q
-                         net (fo=2, routed)           0.064     3.220    tcd/row_start[2]
-    SLICE_X5Y18          LUT6 (Prop_lut6_I1_O)        0.045     3.265 r  tcd/address_m[2]_i_1/O
-                         net (fo=1, routed)           0.000     3.265    tcd/address_m[2]_i_1_n_0
-    SLICE_X5Y18          FDCE                                         r  tcd/address_m_reg[2]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.300     2.984    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.855     3.949    tcd/CLK
-    SLICE_X5Y18          FDCE                                         r  tcd/address_m_reg[2]/C
-                         clock pessimism             -0.921     3.028    
-    SLICE_X5Y18          FDCE (Hold_fdce_C_D)         0.092     3.120    tcd/address_m_reg[2]
-  -------------------------------------------------------------------
-                         required time                         -3.120    
-                         arrival time                           3.265    
-  -------------------------------------------------------------------
-                         slack                                  0.145    
-
-Slack (MET) :             0.161ns  (arrival time - required time)
-  Source:                 tcd/address_m_reg[9]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/vram/RAMB18E1_Blue/ADDRARDADDR[9]
+  Destination:            tcd/vram/RAMB18E1_Red/ADDRARDADDR[2]
                             (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
   Path Group:             clk0
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.395ns  (logic 0.141ns (35.695%)  route 0.254ns (64.305%))
+  Data Path Delay:        0.379ns  (logic 0.141ns (37.214%)  route 0.238ns (62.786%))
   Logic Levels:           0  
-  Clock Path Skew:        0.051ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    3.958ns
-    Source Clock Delay      (SCD):    2.987ns
+  Clock Path Skew:        0.054ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.964ns
+    Source Clock Delay      (SCD):    2.990ns
     Clock Pessimism Removal (CPR):    0.919ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -1183,15 +1228,15 @@ Slack (MET) :             0.161ns  (arrival time - required time)
                          net (fo=1, routed)           0.489     1.206    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.266     2.337    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.558     2.987    tcd/CLK
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[9]/C
+                         net (fo=93, routed)          0.561     2.990    tcd/CLK
+    SLICE_X9Y16          FDCE                                         r  tcd/address_m_reg[2]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X9Y19          FDCE (Prop_fdce_C_Q)         0.141     3.128 r  tcd/address_m_reg[9]/Q
-                         net (fo=6, routed)           0.254     3.382    tcd/vram/RAMB18E1_Blue_0[9]
-    RAMB18_X0Y8          RAMB18E1                                     r  tcd/vram/RAMB18E1_Blue/ADDRARDADDR[9]
+    SLICE_X9Y16          FDCE (Prop_fdce_C_Q)         0.141     3.131 r  tcd/address_m_reg[2]/Q
+                         net (fo=6, routed)           0.238     3.369    tcd/vram/RAMB18E1_Blue_1[2]
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/ADDRARDADDR[2]
   -------------------------------------------------------------------    -------------------
 
                          (clock clk0 rise edge)       0.000     0.000 r  
@@ -1204,29 +1249,277 @@ Slack (MET) :             0.161ns  (arrival time - required time)
                          net (fo=1, routed)           0.534     1.481    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.300     2.984    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.869     3.964    tcd/vram/CLK
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/CLKARDCLK
+                         clock pessimism             -0.919     3.044    
+    RAMB18_X0Y6          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[2])
+                                                      0.183     3.227    tcd/vram/RAMB18E1_Red
+  -------------------------------------------------------------------
+                         required time                         -3.227    
+                         arrival time                           3.369    
+  -------------------------------------------------------------------
+                         slack                                  0.141    
+
+Slack (MET) :             0.148ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/vram/RAMB18E1_Red/ADDRARDADDR[5]
+                            (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
+  Data Path Delay:        0.386ns  (logic 0.141ns (36.503%)  route 0.245ns (63.497%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.055ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.964ns
+    Source Clock Delay      (SCD):    2.989ns
+    Clock Pessimism Removal (CPR):    0.919ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.266     2.337    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.560     2.989    tcd/CLK
+    SLICE_X9Y17          FDCE                                         r  tcd/address_m_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y17          FDCE (Prop_fdce_C_Q)         0.141     3.130 r  tcd/address_m_reg[5]/Q
+                         net (fo=6, routed)           0.245     3.375    tcd/vram/RAMB18E1_Blue_1[5]
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/ADDRARDADDR[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.300     2.984    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.869     3.964    tcd/vram/CLK
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/CLKARDCLK
+                         clock pessimism             -0.919     3.044    
+    RAMB18_X0Y6          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[5])
+                                                      0.183     3.227    tcd/vram/RAMB18E1_Red
+  -------------------------------------------------------------------
+                         required time                         -3.227    
+                         arrival time                           3.375    
+  -------------------------------------------------------------------
+                         slack                                  0.148    
+
+Slack (MET) :             0.148ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[10]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/vram/RAMB18E1_Blue/ADDRARDADDR[10]
+                            (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
+  Data Path Delay:        0.381ns  (logic 0.141ns (36.963%)  route 0.240ns (63.037%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.050ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.958ns
+    Source Clock Delay      (SCD):    2.988ns
+    Clock Pessimism Removal (CPR):    0.919ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.266     2.337    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.559     2.988    tcd/CLK
+    SLICE_X9Y18          FDCE                                         r  tcd/address_m_reg[10]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y18          FDCE (Prop_fdce_C_Q)         0.141     3.129 r  tcd/address_m_reg[10]/Q
+                         net (fo=6, routed)           0.240     3.369    tcd/vram/RAMB18E1_Blue_1[10]
+    RAMB18_X0Y8          RAMB18E1                                     r  tcd/vram/RAMB18E1_Blue/ADDRARDADDR[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.300     2.984    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          0.863     3.958    tcd/vram/CLK
     RAMB18_X0Y8          RAMB18E1                                     r  tcd/vram/RAMB18E1_Blue/CLKARDCLK
                          clock pessimism             -0.919     3.038    
-    RAMB18_X0Y8          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[9])
+    RAMB18_X0Y8          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[10])
                                                       0.183     3.221    tcd/vram/RAMB18E1_Blue
   -------------------------------------------------------------------
                          required time                         -3.221    
-                         arrival time                           3.382    
+                         arrival time                           3.369    
   -------------------------------------------------------------------
-                         slack                                  0.161    
+                         slack                                  0.148    
 
-Slack (MET) :             0.161ns  (arrival time - required time)
-  Source:                 tcd/address_m_reg[9]/C
+Slack (MET) :             0.148ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[10]/C
                             (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/vram/RAMB18E1_Green/ADDRARDADDR[9]
+  Destination:            tcd/vram/RAMB18E1_Green/ADDRARDADDR[10]
                             (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
   Path Group:             clk0
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.395ns  (logic 0.141ns (35.695%)  route 0.254ns (64.305%))
+  Data Path Delay:        0.381ns  (logic 0.141ns (36.963%)  route 0.240ns (63.037%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.050ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.958ns
+    Source Clock Delay      (SCD):    2.988ns
+    Clock Pessimism Removal (CPR):    0.919ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.266     2.337    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.559     2.988    tcd/CLK
+    SLICE_X9Y18          FDCE                                         r  tcd/address_m_reg[10]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y18          FDCE (Prop_fdce_C_Q)         0.141     3.129 r  tcd/address_m_reg[10]/Q
+                         net (fo=6, routed)           0.240     3.369    tcd/vram/RAMB18E1_Blue_1[10]
+    RAMB18_X0Y9          RAMB18E1                                     r  tcd/vram/RAMB18E1_Green/ADDRARDADDR[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.300     2.984    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.863     3.958    tcd/vram/CLK
+    RAMB18_X0Y9          RAMB18E1                                     r  tcd/vram/RAMB18E1_Green/CLKARDCLK
+                         clock pessimism             -0.919     3.038    
+    RAMB18_X0Y9          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[10])
+                                                      0.183     3.221    tcd/vram/RAMB18E1_Green
+  -------------------------------------------------------------------
+                         required time                         -3.221    
+                         arrival time                           3.369    
+  -------------------------------------------------------------------
+                         slack                                  0.148    
+
+Slack (MET) :             0.149ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[8]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/vram/RAMB18E1_Red/ADDRARDADDR[8]
+                            (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
+  Data Path Delay:        0.387ns  (logic 0.141ns (36.407%)  route 0.246ns (63.593%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.055ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.964ns
+    Source Clock Delay      (SCD):    2.989ns
+    Clock Pessimism Removal (CPR):    0.919ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.266     2.337    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.560     2.989    tcd/CLK
+    SLICE_X9Y17          FDCE                                         r  tcd/address_m_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y17          FDCE (Prop_fdce_C_Q)         0.141     3.130 r  tcd/address_m_reg[8]/Q
+                         net (fo=6, routed)           0.246     3.376    tcd/vram/RAMB18E1_Blue_1[8]
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/ADDRARDADDR[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk0 rise edge)       0.000     0.000 r  
+    F14                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
+    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
+                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
+                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+                         net (fo=1, routed)           0.300     2.984    clk25
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
+                         net (fo=93, routed)          0.869     3.964    tcd/vram/CLK
+    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/CLKARDCLK
+                         clock pessimism             -0.919     3.044    
+    RAMB18_X0Y6          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[8])
+                                                      0.183     3.227    tcd/vram/RAMB18E1_Red
+  -------------------------------------------------------------------
+                         required time                         -3.227    
+                         arrival time                           3.376    
+  -------------------------------------------------------------------
+                         slack                                  0.149    
+
+Slack (MET) :             0.153ns  (arrival time - required time)
+  Source:                 tcd/address_m_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Destination:            tcd/vram/RAMB18E1_Blue/ADDRARDADDR[0]
+                            (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
+  Path Group:             clk0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
+  Data Path Delay:        0.388ns  (logic 0.141ns (36.347%)  route 0.247ns (63.653%))
   Logic Levels:           0  
   Clock Path Skew:        0.051ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    3.958ns
@@ -1245,15 +1538,15 @@ Slack (MET) :             0.161ns  (arrival time - required time)
                          net (fo=1, routed)           0.489     1.206    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.266     2.337    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          0.558     2.987    tcd/CLK
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[9]/C
+    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[0]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X9Y19          FDCE (Prop_fdce_C_Q)         0.141     3.128 r  tcd/address_m_reg[9]/Q
-                         net (fo=6, routed)           0.254     3.382    tcd/vram/RAMB18E1_Blue_0[9]
-    RAMB18_X0Y9          RAMB18E1                                     r  tcd/vram/RAMB18E1_Green/ADDRARDADDR[9]
+    SLICE_X9Y19          FDCE (Prop_fdce_C_Q)         0.141     3.128 r  tcd/address_m_reg[0]/Q
+                         net (fo=6, routed)           0.247     3.375    tcd/vram/RAMB18E1_Blue_1[0]
+    RAMB18_X0Y8          RAMB18E1                                     r  tcd/vram/RAMB18E1_Blue/ADDRARDADDR[0]
   -------------------------------------------------------------------    -------------------
 
                          (clock clk0 rise edge)       0.000     0.000 r  
@@ -1266,334 +1559,19 @@ Slack (MET) :             0.161ns  (arrival time - required time)
                          net (fo=1, routed)           0.534     1.481    mmcm/clk0
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
                          net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
+    SLICE_X34Y46         LUT2 (Prop_lut2_I0_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
                          net (fo=1, routed)           0.300     2.984    clk25
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
                          net (fo=93, routed)          0.863     3.958    tcd/vram/CLK
-    RAMB18_X0Y9          RAMB18E1                                     r  tcd/vram/RAMB18E1_Green/CLKARDCLK
+    RAMB18_X0Y8          RAMB18E1                                     r  tcd/vram/RAMB18E1_Blue/CLKARDCLK
                          clock pessimism             -0.919     3.038    
-    RAMB18_X0Y9          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[9])
-                                                      0.183     3.221    tcd/vram/RAMB18E1_Green
+    RAMB18_X0Y8          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[0])
+                                                      0.183     3.221    tcd/vram/RAMB18E1_Blue
   -------------------------------------------------------------------
                          required time                         -3.221    
-                         arrival time                           3.382    
+                         arrival time                           3.375    
   -------------------------------------------------------------------
-                         slack                                  0.161    
-
-Slack (MET) :             0.175ns  (arrival time - required time)
-  Source:                 red_ser/pwup_rst_reg/C
-                            (rising edge-triggered cell FDRE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            red_ser/primary/RST
-                            (rising edge-triggered cell OSERDESE2 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.767ns  (logic 0.186ns (24.257%)  route 0.581ns (75.743%))
-  Logic Levels:           1  (LUT2=1)
-  Clock Path Skew:        0.033ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    3.944ns
-    Source Clock Delay      (SCD):    3.012ns
-    Clock Pessimism Removal (CPR):    0.899ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.266     2.337    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.583     3.012    red_ser/CLK
-    SLICE_X0Y23          FDRE                                         r  red_ser/pwup_rst_reg/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X0Y23          FDRE (Prop_fdre_C_Q)         0.141     3.153 r  red_ser/pwup_rst_reg/Q
-                         net (fo=1, routed)           0.173     3.325    red_ser/blue_ser/pwup_rst
-    SLICE_X0Y23          LUT2 (Prop_lut2_I0_O)        0.045     3.370 r  red_ser/primary_i_2/O
-                         net (fo=6, routed)           0.408     3.779    red_ser/RST0
-    OLOGIC_X0Y26         OSERDESE2                                    r  red_ser/primary/RST
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.300     2.984    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.850     3.944    red_ser/CLK
-    OLOGIC_X0Y26         OSERDESE2                                    r  red_ser/primary/CLKDIV
-                         clock pessimism             -0.899     3.045    
-    OLOGIC_X0Y26         OSERDESE2 (Hold_oserdese2_CLKDIV_RST)
-                                                      0.559     3.604    red_ser/primary
-  -------------------------------------------------------------------
-                         required time                         -3.604    
-                         arrival time                           3.779    
-  -------------------------------------------------------------------
-                         slack                                  0.175    
-
-Slack (MET) :             0.177ns  (arrival time - required time)
-  Source:                 tcd/row_start_reg[4]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[4]/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.282ns  (logic 0.186ns (65.949%)  route 0.096ns (34.051%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    3.949ns
-    Source Clock Delay      (SCD):    3.015ns
-    Clock Pessimism Removal (CPR):    0.921ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.266     2.337    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.586     3.015    tcd/CLK
-    SLICE_X4Y18          FDCE                                         r  tcd/row_start_reg[4]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y18          FDCE (Prop_fdce_C_Q)         0.141     3.156 r  tcd/row_start_reg[4]/Q
-                         net (fo=2, routed)           0.096     3.252    tcd/row_start[4]
-    SLICE_X5Y18          LUT6 (Prop_lut6_I1_O)        0.045     3.297 r  tcd/address_m[4]_i_1/O
-                         net (fo=1, routed)           0.000     3.297    tcd/address_m[4]_i_1_n_0
-    SLICE_X5Y18          FDCE                                         r  tcd/address_m_reg[4]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.300     2.984    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.855     3.949    tcd/CLK
-    SLICE_X5Y18          FDCE                                         r  tcd/address_m_reg[4]/C
-                         clock pessimism             -0.921     3.028    
-    SLICE_X5Y18          FDCE (Hold_fdce_C_D)         0.092     3.120    tcd/address_m_reg[4]
-  -------------------------------------------------------------------
-                         required time                         -3.120    
-                         arrival time                           3.297    
-  -------------------------------------------------------------------
-                         slack                                  0.177    
-
-Slack (MET) :             0.187ns  (arrival time - required time)
-  Source:                 tcd/hcounter_reg[5]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/hcounter_reg[8]/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.320ns  (logic 0.186ns (58.190%)  route 0.134ns (41.810%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    3.950ns
-    Source Clock Delay      (SCD):    3.016ns
-    Clock Pessimism Removal (CPR):    0.921ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.266     2.337    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.587     3.016    tcd/CLK
-    SLICE_X3Y19          FDCE                                         r  tcd/hcounter_reg[5]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y19          FDCE (Prop_fdce_C_Q)         0.141     3.157 r  tcd/hcounter_reg[5]/Q
-                         net (fo=13, routed)          0.134     3.291    tcd/hcounter_reg_n_0_[5]
-    SLICE_X2Y19          LUT6 (Prop_lut6_I1_O)        0.045     3.336 r  tcd/hcounter[8]_i_1/O
-                         net (fo=1, routed)           0.000     3.336    tcd/hcounter[8]_i_1_n_0
-    SLICE_X2Y19          FDCE                                         r  tcd/hcounter_reg[8]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.300     2.984    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.856     3.950    tcd/CLK
-    SLICE_X2Y19          FDCE                                         r  tcd/hcounter_reg[8]/C
-                         clock pessimism             -0.921     3.029    
-    SLICE_X2Y19          FDCE (Hold_fdce_C_D)         0.120     3.149    tcd/hcounter_reg[8]
-  -------------------------------------------------------------------
-                         required time                         -3.149    
-                         arrival time                           3.336    
-  -------------------------------------------------------------------
-                         slack                                  0.187    
-
-Slack (MET) :             0.198ns  (arrival time - required time)
-  Source:                 tcd/row_start_reg[11]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/address_m_reg[11]/D
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.302ns  (logic 0.209ns (69.158%)  route 0.093ns (30.842%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    3.920ns
-    Source Clock Delay      (SCD):    2.987ns
-    Clock Pessimism Removal (CPR):    0.920ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.266     2.337    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.558     2.987    tcd/CLK
-    SLICE_X8Y19          FDCE                                         r  tcd/row_start_reg[11]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X8Y19          FDCE (Prop_fdce_C_Q)         0.164     3.151 r  tcd/row_start_reg[11]/Q
-                         net (fo=2, routed)           0.093     3.244    tcd/row_start[11]
-    SLICE_X9Y19          LUT6 (Prop_lut6_I1_O)        0.045     3.289 r  tcd/address_m[11]_i_1/O
-                         net (fo=1, routed)           0.000     3.289    tcd/address_m[11]_i_1_n_0
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[11]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.300     2.984    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.826     3.920    tcd/CLK
-    SLICE_X9Y19          FDCE                                         r  tcd/address_m_reg[11]/C
-                         clock pessimism             -0.920     3.000    
-    SLICE_X9Y19          FDCE (Hold_fdce_C_D)         0.091     3.091    tcd/address_m_reg[11]
-  -------------------------------------------------------------------
-                         required time                         -3.091    
-                         arrival time                           3.289    
-  -------------------------------------------------------------------
-                         slack                                  0.198    
-
-Slack (MET) :             0.202ns  (arrival time - required time)
-  Source:                 tcd/address_m_reg[6]/C
-                            (rising edge-triggered cell FDCE clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Destination:            tcd/vram/RAMB18E1_Red/ADDRARDADDR[6]
-                            (rising edge-triggered cell RAMB18E1 clocked by clk0  {rise@0.000ns fall@19.858ns period=39.716ns})
-  Path Group:             clk0
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk0 rise@0.000ns - clk0 rise@0.000ns)
-  Data Path Delay:        0.434ns  (logic 0.164ns (37.773%)  route 0.270ns (62.227%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.049ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    3.964ns
-    Source Clock Delay      (SCD):    3.015ns
-    Clock Pessimism Removal (CPR):    0.899ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.226     0.226 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.440     0.667    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.050     0.717 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.489     1.206    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.232 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           0.795     2.027    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.044     2.071 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.266     2.337    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.092     2.429 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.586     3.015    tcd/CLK
-    SLICE_X6Y18          FDCE                                         r  tcd/address_m_reg[6]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X6Y18          FDCE (Prop_fdce_C_Q)         0.164     3.179 r  tcd/address_m_reg[6]/Q
-                         net (fo=6, routed)           0.270     3.449    tcd/vram/RAMB18E1_Blue_0[6]
-    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/ADDRARDADDR[6]
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk0 rise edge)       0.000     0.000 r  
-    F14                                               0.000     0.000 r  clk (IN)
-                         net (fo=0)                   0.000     0.000    clk
-    F14                  IBUF (Prop_ibuf_I_O)         0.414     0.414 r  clk_IBUF_inst/O
-                         net (fo=1, routed)           0.480     0.894    mmcm/clk_IBUF
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                      0.053     0.947 r  mmcm/MMCME/CLKOUT0
-                         net (fo=1, routed)           0.534     1.481    mmcm/clk0
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.510 r  mmcm/clk0_BUFG_inst/O
-                         net (fo=1, routed)           1.118     2.628    mmcm/clk0_BUFG
-    SLICE_X34Y46         LUT2 (Prop_lut2_I1_O)        0.055     2.683 r  mmcm/clk25_BUFG_inst_i_1/O
-                         net (fo=1, routed)           0.300     2.984    clk25
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.111     3.095 r  clk25_BUFG_inst/O
-                         net (fo=93, routed)          0.869     3.964    tcd/vram/CLK
-    RAMB18_X0Y6          RAMB18E1                                     r  tcd/vram/RAMB18E1_Red/CLKARDCLK
-                         clock pessimism             -0.899     3.064    
-    RAMB18_X0Y6          RAMB18E1 (Hold_ramb18e1_CLKARDCLK_ADDRARDADDR[6])
-                                                      0.183     3.247    tcd/vram/RAMB18E1_Red
-  -------------------------------------------------------------------
-                         required time                         -3.247    
-                         arrival time                           3.449    
-  -------------------------------------------------------------------
-                         slack                                  0.202    
+                         slack                                  0.153    
 
 
 
@@ -1618,26 +1596,26 @@ Min Period        n/a     OSERDESE2/CLKDIV    n/a            1.667         39.71
 Min Period        n/a     OSERDESE2/CLKDIV    n/a            1.667         39.716      38.049     OLOGIC_X0Y26     red_ser/primary/CLKDIV
 Min Period        n/a     OSERDESE2/CLKDIV    n/a            1.667         39.716      38.049     OLOGIC_X0Y25     red_ser/secondary/CLKDIV
 Max Period        n/a     MMCME2_ADV/CLKOUT0  n/a            213.360       39.716      173.644    MMCME2_ADV_X0Y1  mmcm/MMCME/CLKOUT0
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tmds_blue/q_out_reg[0]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tmds_blue/q_out_reg[2]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tmds_red/tally_reg[1]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tmds_red/tally_reg[2]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tmds_red/tally_reg[3]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tmds_red/tally_reg[4]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X6Y17      tcd/address_m_reg[1]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X6Y17      tcd/address_m_reg[3]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X3Y19      tcd/hcounter_reg[5]/C
-Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X3Y19      tcd/hcounter_reg[6]/C
+Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tcd/hcounter_reg[5]/C
+Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tcd/hcounter_reg[6]/C
+Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tcd/hcounter_reg[8]/C
+Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y19      tcd/hcounter_reg[9]/C
+Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X2Y17      tcd/vcounter_reg[1]/C
+Low Pulse Width   Slow    FDRE/C              n/a            0.500         19.858      19.358     SLICE_X0Y23      red_ser/pwup_rst_reg/C
+Low Pulse Width   Fast    FDRE/C              n/a            0.500         19.858      19.358     SLICE_X0Y23      red_ser/pwup_rst_reg/C
+Low Pulse Width   Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y18      tcd/FSM_sequential_state_reg[2]/C
+Low Pulse Width   Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X0Y18      tcd/FSM_sequential_state_reg[2]/C
+Low Pulse Width   Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y19      tcd/address_m_reg[0]/C
 High Pulse Width  Fast    FDRE/C              n/a            0.500         19.858      19.358     SLICE_X0Y23      red_ser/pwup_rst_reg/C
-High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X1Y20      tcd/FSM_sequential_state_reg[1]/C
-High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X1Y20      tcd/FSM_sequential_state_reg[2]/C
-High Pulse Width  Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y18      tcd/address_m_reg[0]/C
-High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X5Y18      tcd/address_m_reg[10]/C
-High Pulse Width  Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X8Y18      tcd/row_start_reg[0]/C
-High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X4Y18      tcd/row_start_reg[10]/C
-High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X8Y19      tcd/row_start_reg[11]/C
-High Pulse Width  Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X8Y19      tcd/row_start_reg[11]/C
-High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X4Y18      tcd/row_start_reg[12]/C
+High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y19      tcd/address_m_reg[0]/C
+High Pulse Width  Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y19      tcd/address_m_reg[0]/C
+High Pulse Width  Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y18      tcd/address_m_reg[10]/C
+High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y19      tcd/address_m_reg[11]/C
+High Pulse Width  Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y19      tcd/address_m_reg[11]/C
+High Pulse Width  Fast    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X9Y18      tcd/address_m_reg[12]/C
+High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X3Y20      tcd/hcounter_reg[2]/C
+High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X3Y20      tcd/hcounter_reg[3]/C
+High Pulse Width  Slow    FDCE/C              n/a            0.500         19.858      19.358     SLICE_X10Y19     tcd/row_start_reg[12]/C
 
 
 
