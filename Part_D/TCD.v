@@ -123,49 +123,49 @@ module timing_and_color_driver(
    
             AD: begin
                 activedraw = 1'b1;
-                vsync = 1'b1;
-                hsync = 1'b1;
+                vsync = 1'b0;
+                hsync = 1'b0;
                 address_s = {vcounter, hcounter};
             end
             
             H_P: begin
                 activedraw = 1'b0;
-                vsync = 1'b1;
-                hsync = 1'b1;
+                vsync = 1'b0;
+                hsync = 1'b0;
                 address_s = 1'b0;
             end
 
             HS: begin
                 activedraw = 1'b0;
-                vsync = 1'b1;
-                hsync = 1'b0;
+                vsync = 1'b0;
+                hsync = 1'b1;
                 address_s = 1'b0;
             end
 
             V_P: begin
                 activedraw = 1'b0;
-                vsync = 1'b1;
-                hsync = 1'b1;
+                vsync = 1'b0;
+                hsync = 1'b0;
                 address_s = 1'b0;
             end
 
             VS: begin
                 activedraw = 1'b0;
-                vsync = 1'b0;
-                hsync = 1'b1;
+                vsync = 1'b1;
+                hsync = 1'b0;
                 address_s = 1'b0;
             end
 
             HS_VS: begin
                 activedraw = 1'b0;
-                vsync = 1'b0;
-                hsync = 1'b0;
+                vsync = 1'b1;
+                hsync = 1'b1;
                 address_s = 1'b0;
             end
             default: begin
                 activedraw = 1'b0;
-                vsync = 1'b1;
-                hsync = 1'b1;
+                vsync = 1'b0;
+                hsync = 1'b0;
                 address_s = 1'b0;
             end
         endcase

@@ -1,4 +1,14 @@
-**** module/scope: tmds_encoder
+**** module/scope: tmds_encoder_tb
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: tmds_encoder_tb.V
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: tmds_encoder_tb.dut
      Flip-Flops   : 15
      Logic Gates  : 518
      ADDER[4]: 7 units
@@ -12,7 +22,7 @@
      LPM[27]: 3 unaccounted
      LOG[13]: 2 unaccounted
      LOG[14]: 1 unaccounted
-**** module/scope: tmds_encoder.tm_choice_inst
+**** module/scope: tmds_encoder_tb.dut.tm_choice_inst
      Flip-Flops   : 0
      Logic Gates  : 226
      ADDER[4]: 7 units
@@ -33,5 +43,5 @@
      LPM[5]: 1 unaccounted
      LPM[8]: 6 unaccounted
      LPM[27]: 3 unaccounted
-     LOG[13]: 4 unaccounted
-     LOG[14]: 2 unaccounted
+     LOG[13]: 6 unaccounted
+     LOG[14]: 4 unaccounted

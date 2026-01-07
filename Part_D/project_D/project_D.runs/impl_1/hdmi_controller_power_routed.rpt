@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-| Date             : Sat Dec 20 22:28:13 2025
+| Date             : Wed Jan  7 19:00:12 2026
 | Host             : Dimitris running 64-bit major release  (build 9200)
 | Command          : report_power -file hdmi_controller_power_routed.rpt -pb hdmi_controller_power_summary_routed.pb -rpx hdmi_controller_power_routed.rpx
 | Design           : hdmi_controller
@@ -53,12 +53,12 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.001 |        6 |       --- |             --- |
-| Slice Logic    |    <0.001 |      237 |       --- |             --- |
+| Slice Logic    |    <0.001 |      236 |       --- |             --- |
 |   LUT as Logic |    <0.001 |      101 |     32600 |            0.31 |
 |   Register     |    <0.001 |       83 |     65200 |            0.13 |
 |   CARRY4       |    <0.001 |        4 |      8150 |            0.05 |
 |   Others       |     0.000 |       20 |       --- |             --- |
-| Signals        |    <0.001 |      165 |       --- |             --- |
+| Signals        |    <0.001 |      168 |       --- |             --- |
 | Block RAM      |    <0.001 |      1.5 |        75 |            2.00 |
 | MMCM           |     0.114 |        1 |         5 |           20.00 |
 | I/O            |     0.132 |       10 |       210 |            4.76 |

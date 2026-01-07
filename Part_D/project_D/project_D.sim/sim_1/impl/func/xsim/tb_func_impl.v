@@ -1,7 +1,7 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-// Date        : Sat Dec 20 22:31:10 2025
+// Date        : Wed Jan  7 16:31:52 2026
 // Host        : Dimitris running 64-bit major release  (build 9200)
 // Command     : write_verilog -mode funcsim -nolib -force -file
 //               C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/project_D/project_D.sim/sim_1/impl/func/xsim/tb_func_impl.v

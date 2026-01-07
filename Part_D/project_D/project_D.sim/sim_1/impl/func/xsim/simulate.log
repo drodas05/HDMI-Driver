@@ -1,4 +1,5 @@
 Vivado Simulator 2018.3
 Time resolution is 1 ps
 Simulating 1 Full Frame (approx 17ms)
-Simulating 1 Full Frame (approx 17ms)
+Simulation Finished
+$finish called at time : 17001500 ns : File "C:/Users/dimit/Documents/GitHub/Digital-circuits-Lab3/Part_D/D_tb.v" Line 31
